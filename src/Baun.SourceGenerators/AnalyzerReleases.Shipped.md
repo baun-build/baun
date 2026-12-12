@@ -63,3 +63,11 @@ BAUN019 | Baun | Error | StepGenerator
 BAUN020 | Baun | Error | StepGenerator
 BAUN021 | Baun | Warning | StepGenerator
 BAUN022 | Baun | Error | StepGenerator
+
+## Release 0.15.0
+
+### New Rules
+
+Rule ID | Category | Severity | Notes
+--------|----------|----------|-------
+BAUN023 | Baun | Warning | UnusedParameterAnalyzer
