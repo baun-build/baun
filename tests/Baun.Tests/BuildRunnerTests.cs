@@ -223,6 +223,54 @@ public class BuildRunnerTests
     }
 
     [Fact]
+    public async Task Renders_the_plan_page_without_reflection_based_serialization()
+    {
+        const string reflectionSwitch = "System.Text.Json.JsonSerializer.IsReflectionEnabledByDefault";
+
+        if (AppContext.TryGetSwitch(reflectionSwitch, out bool reflectionEnabled) && !reflectionEnabled)
+        {
+            string page = PlanPage.Render([new PlanStep("Compile", [], 1) { Skipped = true }], ["Compile"]);
+
+            Assert.Contains("""{"steps":[{"name":"Compile","dependencies":[],"order":1,"skipped":true}],"requested":["Compile"]}""", page);
+            return;
+        }
+
+        // Single-file builds turn off reflection-based serialization, so the test runs again in a process that does too.
+        var folder = (AbsolutePath)Directory.CreateTempSubdirectory("baun-plan-tests-").FullName;
+
+        try
+        {
+            AbsolutePath assembly = (AbsolutePath)typeof(BuildRunnerTests).Assembly.Location;
+            var runtimeConfig = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.ChangeExtension(assembly, ".runtimeconfig.json")))!;
+            runtimeConfig["runtimeOptions"]!["configProperties"]![reflectionSwitch] = false;
+            File.WriteAllText(folder / "test.runtimeconfig.json", runtimeConfig.ToJsonString());
+
+            var startInfo = new System.Diagnostics.ProcessStartInfo("dotnet")
+            {
+                ArgumentList =
+                {
+                    "exec", "--runtimeconfig", folder / "test.runtimeconfig.json", assembly,
+                    "-method", $"{typeof(BuildRunnerTests).FullName}.{nameof(Renders_the_plan_page_without_reflection_based_serialization)}",
+                },
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
+
+            using var process = System.Diagnostics.Process.Start(startInfo)!;
+            Task<string> error = process.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken);
+            string output = await process.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);
+            await process.WaitForExitAsync(TestContext.Current.CancellationToken);
+
+            Assert.True(process.ExitCode == 0, output + await error);
+            Assert.Matches(@"Total: 1\b", output);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task Opens_the_plan_when_a_requirement_is_missing()
     {
         var result = await PlanAsync(new TwoRequirementsBuild(), browserOpens: true, "--plan", "Deploy");

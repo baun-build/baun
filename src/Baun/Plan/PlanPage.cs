@@ -67,18 +67,21 @@ internal static class PlanPage
     public static string Render(IReadOnlyList<PlanStep> steps, IReadOnlyList<string> requested)
     {
         // The default encoder escapes < and >, so a step name can't end the script element.
-        string json = JsonSerializer.Serialize(new
-        {
-            steps = steps.Select(step => new PageStep(
-                step.Name,
-                step.Dependencies,
-                step.Order,
-                step.After.Count > 0 ? step.After : null,
-                step.Triggers.Count > 0 ? step.Triggers : null,
-                step.Skipped ? true : null,
-                step.Condition)),
-            requested,
-        });
+        // Source-generated, because single-file builds turn off reflection-based serialization.
+        string json = JsonSerializer.Serialize(
+            new PageData(
+                [
+                    ..steps.Select(step => new PageStep(
+                        step.Name,
+                        step.Dependencies,
+                        step.Order,
+                        step.After.Count > 0 ? step.After : null,
+                        step.Triggers.Count > 0 ? step.Triggers : null,
+                        step.Skipped ? true : null,
+                        step.Condition)),
+                ],
+                requested),
+            PlanPageJsonContext.Default.PageData);
 
         return Template.Value.Replace(Placeholder, json, StringComparison.Ordinal);
     }
@@ -92,9 +95,16 @@ internal static class PlanPage
     });
 
     /// <summary>
+    /// The JSON of the page.
+    /// </summary>
+    internal sealed record PageData(
+        [property: JsonPropertyName("steps")] IReadOnlyList<PageStep> Steps,
+        [property: JsonPropertyName("requested")] IReadOnlyList<string> Requested);
+
+    /// <summary>
     /// The JSON of a step. The values a step usually doesn't have are left out when they're null.
     /// </summary>
-    private sealed record PageStep(
+    internal sealed record PageStep(
         [property: JsonPropertyName("name")] string Name,
         [property: JsonPropertyName("dependencies")] IReadOnlyList<string> Dependencies,
         [property: JsonPropertyName("order")] int? Order,
@@ -103,3 +113,6 @@ internal static class PlanPage
         [property: JsonPropertyName("skipped"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Skipped,
         [property: JsonPropertyName("condition"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Condition);
 }
+
+[JsonSerializable(typeof(PlanPage.PageData))]
+internal sealed partial class PlanPageJsonContext : JsonSerializerContext;

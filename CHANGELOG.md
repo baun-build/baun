@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `baun --version` in a build shows the version of the tool before the version of baun the build uses.
 
+### Fixed
+
+- `--plan` no longer crashes in single-file builds, which turn off reflection-based JSON serialization.
+
 ## [0.14.0] - 2026-12-08
 
 ### Added
