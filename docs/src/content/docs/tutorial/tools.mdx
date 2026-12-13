@@ -1,0 +1,110 @@
+---
+title: Run Tools
+description: Run dotnet, git and any other command-line tool from your steps.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Tools from '../../../assets/tutorial/tools.svg';
+import Greet from '../../../assets/tutorial/greet.svg';
+
+Most steps run tools, such as `dotnet` or `git`. baun runs them for you, writes their output to the log, and fails the step when a tool fails.
+
+<Tools class="diagram" />
+
+## dotnet
+
+`DotNet` has a method for each common `dotnet` command, such as Build, Test, Pack, Publish, Restore, Clean and Run. A lambda sets the options:
+
+```csharp title="build/Build.cs"
+DotNet.Pack(s => s
+    .Solution(Solution)
+    .Configuration(Configuration)
+    .Output(ArtifactsDirectory)
+    .NoBuild()
+    .Version(Version));
+```
+
+This runs:
+
+```shell
+dotnet pack Greeter.slnx --configuration Release --output artifacts --no-build -p:Version=1.1.0
+```
+
+Each method only offers the options its command accepts, so your editor shows you what's possible. For a command without its own method, use `DotNet.Command`, like the Lint step does:
+
+```csharp title="build/Build.Checks.cs"
+DotNet.Command(s => s.WithArguments("format", Solution, "--verify-no-changes"));
+```
+
+<Aside>
+Methods that start with `With` are baun's own, such as `WithArguments` and `WithWorkingDirectory`. All other methods add options of the tool.
+</Aside>
+
+## Run Your App
+
+The Greet step runs the Greeter app with `dotnet run`, and passes the names to it:
+
+```csharp title="build/Build.Parameters.cs"
+Step Greet => _ => _
+    .DependsOn(Compile)
+    .Executes(() =>
+    {
+        DotNet.Run(s => s
+            .Project(Solution.GetProject("Greeter"))
+            .Configuration(Configuration)
+            .NoBuild()
+            .WithLogger(new GreetingLogger())
+            .ApplicationArguments(Names));
+    });
+```
+
+<Greet class="terminal" />
+
+## Choose What Shows in the Log
+
+By default, baun writes the output of a tool as Debug messages. The Greeter build only shows Information messages and above (see [Customize the Output](../customization/)), so the greetings would be hidden. `WithLogger` picks a tool logger, which decides the level of each line:
+
+```csharp title="build/GreetingLogger.cs"
+class GreetingLogger : ToolLogger
+{
+    protected override LogLevel GetLevel(ToolOutputLine line) =>
+        line.Stream == ToolStream.StandardOutput ? LogLevel.Information : base.GetLevel(line);
+}
+```
+
+## git
+
+`Git` runs git, and reads facts about the repository. The SetVersion step takes the version from the tag of the current commit:
+
+```csharp title="build/Build.Versioning.cs"
+if (Git.GetCurrentTag() is { } tag)
+{
+    Version = tag.TrimStart('v');
+}
+```
+
+`Git.GetCurrentBranch()`, `Git.GetBranches()` and `GitRepository.Current.GetDefaultBranch()` read branches. `Git.Command(s => s.WithArguments(...))` runs any git command. See [git](../../tools/git/).
+
+## Any Other Tool
+
+`Tool.Run` runs any tool:
+
+```csharp
+Tool.Run("gh", s => s
+    .WithArguments("release", "view", "v1.1.0")
+    .WithSecretEnvironmentVariable("GH_TOKEN", GitHubToken));
+```
+
+- **Results**: each call returns a `ToolResult` with the exit code and the output lines, such as `result.StandardOutput[0]`.
+- **Exit codes**: a tool that exits with a code other than 0 fails the step. Add `WithAllowFailure()` to get the result instead.
+- **Secrets**: `WithSecret` and `WithSecretEnvironmentVariable` pass a value to the tool but show it as `***` in the log.
+- **Cancel**: pass the step's token, like the Test step does with `Executes(ct => ...)`. Then Ctrl+C stops the tool too.
+
+You can also give a tool typed settings like `DotNet`, see [Running Tools](../../guides/tools/#typed-settings-for-other-tools).
+
+## Try It
+
+- Run `baun Greet --names Ada --names Grace`.
+- Run `baun Compile --verbosity debug` to see the whole output of `dotnet build`.
+
+Learn more in [Running Tools](../../guides/tools/) and [dotnet](../../tools/dotnet/).

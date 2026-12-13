@@ -1,0 +1,32 @@
+<svg id="td-lifecycle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 865 370" width="865" height="370" role="img" aria-label="The order of a run, with the hooks that run at each point">
+<title>The order of a run, with the hooks that run at each point</title>
+<style>#td-lifecycle{font-family:var(--__sl-font);font-size:14px;overflow:visible}#td-lifecycle .td-box{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5);stroke-width:1}#td-lifecycle .td-accent{fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent);stroke-width:1.5}#td-lifecycle .td-faint{fill:none;stroke:var(--sl-color-gray-4);stroke-dasharray:4 4}#td-lifecycle .td-code{stroke:var(--sl-color-gray-4)}#td-lifecycle .td-title{fill:var(--sl-color-white);font-weight:600}#td-lifecycle .td-mono{font-family:var(--__sl-font-mono);font-size:13px}#td-lifecycle .td-sub{fill:var(--sl-color-gray-2);font-size:12.5px}#td-lifecycle .td-tag{fill:var(--sl-color-accent);font-size:12px}#td-lifecycle .td-hook{fill:var(--sl-color-accent);font-family:var(--__sl-font-mono);font-size:12.5px}#td-lifecycle .td-edge{fill:none;stroke:var(--sl-color-gray-3);stroke-width:1.5}#td-lifecycle .td-dashed{stroke-dasharray:6 4}#td-lifecycle .td-dotted{stroke-dasharray:1 4;stroke-linecap:round}#td-lifecycle .td-arrow{fill:var(--sl-color-gray-3)}</style>
+<defs><marker id="td-lifecycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="td-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="td-box" x="8" y="8" width="300" height="44" rx="8"/>
+<text class="td-title" x="22" y="35">Configure the build</text>
+<path class="td-edge" d="M158,52 L158,67" marker-end="url(#td-lifecycle-arrow)"/>
+<path class="td-edge td-dotted" d="M308,30 L326,30"/>
+<text class="td-hook" x="332" y="35">IConfigureBuild</text>
+<rect class="td-box" x="8" y="70" width="300" height="44" rx="8"/>
+<text class="td-title" x="22" y="97">Start</text>
+<path class="td-edge" d="M158,114 L158,129" marker-end="url(#td-lifecycle-arrow)"/>
+<path class="td-edge td-dotted" d="M308,92 L326,92"/>
+<text class="td-hook" x="332" y="97">IOnBuildCreated</text>
+<rect class="td-box" x="8" y="132" width="300" height="44" rx="8"/>
+<text class="td-title" x="22" y="159">Read parameters and check requirements</text>
+<path class="td-edge" d="M158,176 L158,191" marker-end="url(#td-lifecycle-arrow)"/>
+<path class="td-edge td-dotted" d="M308,154 L326,154"/>
+<text class="td-hook" x="332" y="159">IOnBuildInitialized</text>
+<rect class="td-box td-accent" x="8" y="194" width="300" height="44" rx="8"/>
+<text class="td-title" x="22" y="221">Run each step</text>
+<path class="td-edge" d="M158,238 L158,253" marker-end="url(#td-lifecycle-arrow)"/>
+<path class="td-edge td-dotted" d="M308,216 L326,216"/>
+<text class="td-hook" x="332" y="221">IOnStepStarted, IOnStepSucceeded or IOnStepFailed, IOnStepCompleted</text>
+<rect class="td-box" x="8" y="256" width="300" height="44" rx="8"/>
+<text class="td-title" x="22" y="283">End</text>
+<path class="td-edge" d="M158,300 L158,315" marker-end="url(#td-lifecycle-arrow)"/>
+<path class="td-edge td-dotted" d="M308,278 L326,278"/>
+<text class="td-hook" x="332" y="283">IOnBuildSucceeded or IOnBuildFailed, IOnBuildCompleted</text>
+<rect class="td-box" x="8" y="318" width="300" height="44" rx="8"/>
+<text class="td-title" x="22" y="345">Write the summary</text>
+</svg>

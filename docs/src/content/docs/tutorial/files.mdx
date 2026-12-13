@@ -1,0 +1,94 @@
+---
+title: Files and Folders
+description: Work with paths, files, JSON and zip archives, and check that things are as you expect with Assert.
+---
+
+import Zip from '../../../assets/tutorial/zip.svg';
+
+Builds work with a lot of files. baun has a path type and helpers that make this short and safe.
+
+## Paths
+
+Every build has a `RootDirectory`: the folder that contains the `.baun` folder, which is usually the root of your repository. Paths start from there, so the build works the same from any folder.
+
+The `/` operator adds parts to a path:
+
+```csharp title="build/Build.cs"
+AbsolutePath ArtifactsDirectory => RootDirectory / "artifacts";
+```
+
+```csharp title="build/Build.Files.cs"
+AbsolutePath PublishDirectory => ArtifactsDirectory / "publish";
+```
+
+In the Greeter repository, they point here:
+
+```text
+greeter/                  RootDirectory
+├── .baun/
+│   ├── parameters.json
+│   └── temp/             TempDirectory, for files you only need during a run
+├── artifacts/            ArtifactsDirectory
+│   └── publish/          PublishDirectory
+├── build/
+├── src/Greeter/
+└── tests/Greeter.Tests/
+```
+
+## Work with Files
+
+An `AbsolutePath` has helpers for common work:
+
+| Helper | What it does |
+| --- | --- |
+| `Exists`, `FileExists`, `DirectoryExists` | Checks what's at the path |
+| `CreateDirectory()`, `CreateOrCleanDirectory()` | Creates a folder, or empties it |
+| `Delete()` | Deletes a file or a folder with everything in it |
+| `CopyTo(target)`, `MoveTo(target)` | Copies or moves a file or folder |
+| `ReadAllText()`, `WriteAllText(text)` | Reads or writes text |
+| `ReadJson<T>()`, `WriteJson(value)` | Reads or writes JSON |
+| `ZipTo(archive)`, `UnzipTo(folder)` | Zips or unzips |
+| `GlobFiles(patterns)` | Finds files, such as `"**/*.nupkg"` |
+
+The Zip step of the Greeter build publishes the app and zips it:
+
+```csharp title="build/Build.Files.cs"
+Step Zip => _ => _
+    .DependsOn(Compile)
+    .After(Clean)
+    .Executes(() =>
+    {
+        DotNet.Publish(s => s
+            .Project(Solution.GetProject("Greeter"))
+            .Configuration(Configuration)
+            .Output(PublishDirectory)
+            .NoBuild());
+
+        Assert.FileExists(PublishDirectory / "Greeter.dll");
+
+        AbsolutePath zip = PublishDirectory.ZipTo(ArtifactsDirectory / $"greeter-{Version}.zip", overwrite: true);
+        Log.Information("Created {Zip}", zip.Name);
+    });
+```
+
+<Zip class="terminal" />
+
+## Check Your Assumptions
+
+`Assert` stops a step when something is wrong, with a clear message. Above, `Assert.FileExists` makes sure the app was really published before it's zipped. Some other checks:
+
+```csharp
+Assert.True(IsCIBuild, "Releases only run in CI");
+Assert.NotNullOrWhiteSpace(Version);
+Assert.NotEmpty(ArtifactsDirectory.GlobFiles("*.nupkg"), "No packages to push");
+Assert.Fail("Something went wrong");
+```
+
+A failed check writes its message as an error, without a long stack trace, and the step fails. Every check has an opposite, such as `FileExists` and `FileDoesNotExist`.
+
+## Try It
+
+- Run `baun Zip` and open the `artifacts` folder.
+- Run `baun Clean` and check that the folder is empty.
+
+Learn more in [Paths and Files](../../guides/paths/) and [Assertions](../../guides/assertions/).

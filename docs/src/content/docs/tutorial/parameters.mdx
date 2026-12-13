@@ -1,0 +1,105 @@
+---
+title: Parameters
+description: Pass values to the build from the command line, environment variables or a file, and make values required.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Sources from '../../../assets/tutorial/parameter-sources.svg';
+import Required from '../../../assets/tutorial/required.svg';
+import Requires from '../../../assets/tutorial/requires.svg';
+
+A parameter is a value you can set from outside the build, such as the configuration to build or an API key. Mark a field with `[Parameter]`:
+
+```csharp title="build/Build.Parameters.cs"
+partial class Build
+{
+    [Parameter("Solution to build")]
+    readonly Solution Solution;
+
+    [Parameter("Configuration to build")]
+    readonly Configuration Configuration = Configuration.Release;
+
+    [Parameter("Names to greet")]
+    readonly string[] Names = ["World"];
+
+    [Parameter("API key for pushing packages to NuGet", Name = "nuget-api-key")]
+    readonly string? NuGetApiKey;
+}
+```
+
+The text in the attribute is shown in `baun --help`. The value after `=` is the default.
+
+## Set a Parameter
+
+You can set a parameter in three places. baun takes the first one that has a value:
+
+<Sources class="diagram" />
+
+```shell
+baun --configuration Debug          # 1. on the command line
+CONFIGURATION=Debug baun            # 2. as an environment variable
+```
+
+```json title=".baun/parameters.json"
+{
+  "Solution": "Greeter.slnx"
+}
+```
+
+Put shared values in `parameters.json` and commit it. Never put secrets, such as API keys, in this file. Pass them as environment variables instead.
+
+Names ignore case, dashes and underscores. So `--nuget-api-key`, `--NuGetApiKey` and the environment variable `NUGET_API_KEY` all set `NuGetApiKey`.
+
+## Types
+
+A parameter can be a `string`, `bool`, number, enum, path, array and more. Some useful ones:
+
+- **`bool`**: `--verbose` alone means true.
+- **Arrays**: repeat the option, such as `--names Ada --names Grace`.
+- **`Solution` and `Project`**: baun reads the file for you. `Solution.GetProject("Greeter")` then finds a project by name (see [Solutions and Projects](../../guides/solutions-and-projects/)).
+- **Enumerations**: a set of named values, like an enum, but with a value of any type, such as text.
+
+The Greeter build uses an enumeration for the configuration:
+
+```csharp title="build/Configuration.cs"
+sealed class Configuration(string value) : Enumeration<Configuration, string>(value)
+{
+    public static readonly Configuration Debug = new("Debug");
+    public static readonly Configuration Release = new("Release");
+}
+```
+
+`baun --configuration debug` picks `Configuration.Debug`. An invalid value, such as `--configuration fast`, stops the build before any step runs. See [Enumerations](../../guides/enumerations/).
+
+## Required Parameters
+
+`Solution` has no default value and isn't nullable, so it's required. When it's missing, baun stops before any step runs and tells you how to set it:
+
+<Required class="terminal" />
+
+## Values a Step Needs
+
+Only the Push step needs the API key. `Requires` says so:
+
+```csharp title="build/Build.Release.cs"
+Step Push => _ => _
+    .DependsOn(Pack)
+    .OnlyWhen(() => IsCIBuild)
+    .Requires(() => NuGetApiKey)
+    .Executes(() => { /* ... */ });
+```
+
+baun checks this before the first step starts, so a build never stops in the middle because of a missing value. Push has a condition, so baun checks it later, right before Push runs. That's why you don't need a key on your computer:
+
+<Requires class="terminal" />
+
+<Aside type="tip">
+To read an environment variable that isn't a parameter, use `EnvironmentVariables.Get("NAME")`.
+</Aside>
+
+## Try It
+
+- Run `baun --help` and find your parameters.
+- Run `baun Compile --configuration Debug`.
+
+Learn more in [Parameters](../../guides/parameters/).

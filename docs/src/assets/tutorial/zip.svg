@@ -1,0 +1,66 @@
+<svg id="tt-zip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 685" width="612" height="685" role="img" aria-label="Terminal: baun Zip --skip Restore">
+<title>$ baun Zip --skip Restore
+
+╭─────────────────────╮
+│ SetVersion          │
+╰─────────────────────╯
+
+14:03:52 INF › git tag --points-at HEAD --sort=-version:refname
+14:03:52 INF Version is 1.1.0
+
+╭─────────────────────╮
+│ Compile             │
+╰─────────────────────╯
+
+14:03:52 INF › dotnet build ~/greeter/Greeter.slnx --configuration Release
+             --no-restore -p:Version=1.1.0
+
+╭─────────────────────╮
+│ Zip                 │
+╰─────────────────────╯
+
+14:03:53 INF › dotnet publish ~/greeter/src/Greeter/Greeter.csproj
+             --configuration Release --output ~/greeter/artifacts/publish
+             --no-build
+14:03:54 INF Created greeter-1.1.0.zip
+                                   
+ Step         Status      Duration 
+───────────────────────────────────
+ Restore      Skipped            - 
+ SetVersion   Succeeded       &lt; 1s 
+ Compile      Succeeded       &lt; 1s 
+ Zip          Succeeded       &lt; 1s 
+                                   
+✓ Build succeeded in 6s</title>
+<style>#tt-zip{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-zip{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-zip .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-zip .tt-bar{fill:var(--sl-color-gray-5)}#tt-zip .tt-dot{fill:var(--sl-color-gray-4)}#tt-zip text{fill:var(--sl-color-white);white-space:pre}#tt-zip .tt-faint{fill:var(--sl-color-gray-3)}#tt-zip .tt-accent{fill:#6b81ff}#tt-zip .tt-green{fill:var(--tt-green)}#tt-zip .tt-red{fill:var(--tt-red)}#tt-zip .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="611" height="684" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H603.5 A8,8 0 0 1 611.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="180.09" lengthAdjust="spacingAndGlyphs">baun Zip --skip Restore</text>
+<text x="16" y="97" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="116" textLength="164.43" lengthAdjust="spacingAndGlyphs"> SetVersion          </text><text x="188.26" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="135" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="173" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="173" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="117.79" y="173" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">›</text><text x="133.45" y="173" textLength="375.84" lengthAdjust="spacingAndGlyphs" class="tt-accent">git tag --points-at HEAD --sort=-version:refname</text>
+<text x="16" y="192" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="192" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="109.96" y="192" textLength="93.96" lengthAdjust="spacingAndGlyphs"> Version is </text><text x="203.92" y="192" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-accent">1.1.0</text>
+<text x="16" y="230" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="249" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="249" textLength="164.43" lengthAdjust="spacingAndGlyphs"> Compile             </text><text x="188.26" y="249" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="268" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="306" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="306" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="117.79" y="306" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">›</text><text x="133.45" y="306" textLength="461.97" lengthAdjust="spacingAndGlyphs" class="tt-accent">dotnet build ~/greeter/Greeter.slnx --configuration Release</text>
+<text x="117.79" y="325" textLength="227.07" lengthAdjust="spacingAndGlyphs" class="tt-accent">--no-restore -p:Version=1.1.0</text>
+<text x="16" y="363" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="382" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="382" textLength="164.43" lengthAdjust="spacingAndGlyphs"> Zip                 </text><text x="188.26" y="382" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="401" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="439" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:53</text><text x="86.47" y="439" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="117.79" y="439" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">›</text><text x="133.45" y="439" textLength="399.33" lengthAdjust="spacingAndGlyphs" class="tt-accent">dotnet publish ~/greeter/src/Greeter/Greeter.csproj</text>
+<text x="117.79" y="458" textLength="469.8" lengthAdjust="spacingAndGlyphs" class="tt-accent">--configuration Release --output ~/greeter/artifacts/publish</text>
+<text x="117.79" y="477" textLength="78.3" lengthAdjust="spacingAndGlyphs" class="tt-accent">--no-build</text>
+<text x="16" y="496" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:54</text><text x="86.47" y="496" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="109.96" y="496" textLength="70.47" lengthAdjust="spacingAndGlyphs"> Created </text><text x="180.43" y="496" textLength="133.11" lengthAdjust="spacingAndGlyphs" class="tt-accent">greeter-1.1.0.zip</text>
+<text x="16" y="534" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Step</text><text x="125.62" y="534" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-faint">Status</text><text x="219.58" y="534" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-faint">Duration </text>
+<text x="16" y="553" textLength="274.05" lengthAdjust="spacingAndGlyphs" class="tt-faint">───────────────────────────────────</text>
+<text x="16" y="572" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Restore</text><text x="125.62" y="572" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-faint">Skipped</text><text x="274.39" y="572" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-faint">- </text>
+<text x="23.83" y="591" textLength="78.3" lengthAdjust="spacingAndGlyphs" class="tt-green">SetVersion</text><text x="125.62" y="591" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="591" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="23.83" y="610" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-green">Compile</text><text x="125.62" y="610" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="610" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="23.83" y="629" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-green">Zip</text><text x="125.62" y="629" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="629" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="16" y="667" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-green">✓ Build succeeded in 6s</text>
+</svg>

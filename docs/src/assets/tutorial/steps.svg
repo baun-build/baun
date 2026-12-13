@@ -1,0 +1,28 @@
+<svg id="td-steps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 806 178" width="806" height="178" role="img" aria-label="The steps of the sample: Compile depends on Restore and SetVersion, Test and Pack depend on Compile, and Clean runs before Restore">
+<title>The steps of the sample: Compile depends on Restore and SetVersion, Test and Pack depend on Compile, and Clean runs before Restore</title>
+<style>#td-steps{font-family:var(--__sl-font);font-size:14px;overflow:visible}#td-steps .td-box{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5);stroke-width:1}#td-steps .td-accent{fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent);stroke-width:1.5}#td-steps .td-faint{fill:none;stroke:var(--sl-color-gray-4);stroke-dasharray:4 4}#td-steps .td-code{stroke:var(--sl-color-gray-4)}#td-steps .td-title{fill:var(--sl-color-white);font-weight:600}#td-steps .td-mono{font-family:var(--__sl-font-mono);font-size:13px}#td-steps .td-sub{fill:var(--sl-color-gray-2);font-size:12.5px}#td-steps .td-tag{fill:var(--sl-color-accent);font-size:12px}#td-steps .td-hook{fill:var(--sl-color-accent);font-family:var(--__sl-font-mono);font-size:12.5px}#td-steps .td-edge{fill:none;stroke:var(--sl-color-gray-3);stroke-width:1.5}#td-steps .td-dashed{stroke-dasharray:6 4}#td-steps .td-dotted{stroke-dasharray:1 4;stroke-linecap:round}#td-steps .td-arrow{fill:var(--sl-color-gray-3)}</style>
+<defs><marker id="td-steps-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="td-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="td-edge td-dashed" d="M118,50 L175,50" marker-end="url(#td-steps-arrow)"/>
+<path class="td-edge" d="M288,50 C316.5,50 316.5,85 345,85" marker-end="url(#td-steps-arrow)"/>
+<path class="td-edge" d="M288,120 C316.5,120 316.5,85 345,85" marker-end="url(#td-steps-arrow)"/>
+<path class="td-edge" d="M458,85 C486.5,85 486.5,50 515,50" marker-end="url(#td-steps-arrow)"/>
+<path class="td-edge" d="M458,85 L685,85" marker-end="url(#td-steps-arrow)"/>
+<path class="td-edge" d="M628,50 C656.5,50 656.5,85 685,85" marker-end="url(#td-steps-arrow)"/>
+<rect class="td-box td-faint" x="8" y="30" width="110" height="40" rx="8"/>
+<text class="td-title" x="22" y="54.5">Clean</text>
+<rect class="td-box td-plain" x="178" y="30" width="110" height="40" rx="8"/>
+<text class="td-title" x="192" y="54.5">Restore</text>
+<rect class="td-box td-plain" x="178" y="100" width="110" height="40" rx="8"/>
+<text class="td-title" x="192" y="124.5">SetVersion</text>
+<rect class="td-box td-plain" x="348" y="65" width="110" height="40" rx="8"/>
+<text class="td-title" x="362" y="89.5">Compile</text>
+<rect class="td-box td-accent" x="518" y="30" width="110" height="40" rx="8"/>
+<text class="td-title" x="532" y="54.5">Test</text>
+<text class="td-tag" x="520" y="22">entry step</text>
+<rect class="td-box td-plain" x="688" y="65" width="110" height="40" rx="8"/>
+<text class="td-title" x="702" y="89.5">Pack</text>
+<path class="td-edge" d="M8,164 L44,164" marker-end="url(#td-steps-arrow)"/>
+<text class="td-sub" x="54" y="168">DependsOn</text>
+<path class="td-edge td-dashed" d="M158,164 L194,164" marker-end="url(#td-steps-arrow)"/>
+<text class="td-sub" x="204" y="168">Before or After (order only)</text>
+</svg>

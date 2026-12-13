@@ -1,0 +1,16 @@
+<svg id="td-overview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 766 80" width="766" height="80" role="img" aria-label="You write steps in Build.cs, baun works out which ones to run and in which order, runs them and writes a summary">
+<title>You write steps in Build.cs, baun works out which ones to run and in which order, runs them and writes a summary</title>
+<style>#td-overview{font-family:var(--__sl-font);font-size:14px;overflow:visible}#td-overview .td-box{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5);stroke-width:1}#td-overview .td-accent{fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent);stroke-width:1.5}#td-overview .td-faint{fill:none;stroke:var(--sl-color-gray-4);stroke-dasharray:4 4}#td-overview .td-code{stroke:var(--sl-color-gray-4)}#td-overview .td-title{fill:var(--sl-color-white);font-weight:600}#td-overview .td-mono{font-family:var(--__sl-font-mono);font-size:13px}#td-overview .td-sub{fill:var(--sl-color-gray-2);font-size:12.5px}#td-overview .td-tag{fill:var(--sl-color-accent);font-size:12px}#td-overview .td-hook{fill:var(--sl-color-accent);font-family:var(--__sl-font-mono);font-size:12.5px}#td-overview .td-edge{fill:none;stroke:var(--sl-color-gray-3);stroke-width:1.5}#td-overview .td-dashed{stroke-dasharray:6 4}#td-overview .td-dotted{stroke-dasharray:1 4;stroke-linecap:round}#td-overview .td-arrow{fill:var(--sl-color-gray-3)}</style>
+<defs><marker id="td-overview-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="td-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="td-edge" d="M158,40 L205,40" marker-end="url(#td-overview-arrow)"/>
+<path class="td-edge" d="M358,40 L405,40" marker-end="url(#td-overview-arrow)"/>
+<path class="td-edge" d="M558,40 L605,40" marker-end="url(#td-overview-arrow)"/>
+<rect class="td-box td-code" x="8" y="8" width="150" height="64" rx="8"/>
+<text class="td-title td-mono" x="22" y="35.5">Build.cs</text><text class="td-sub" x="22" y="53.5">your steps in C#</text>
+<rect class="td-box td-accent" x="208" y="8" width="150" height="64" rx="8"/>
+<text class="td-title" x="222" y="35.5">baun Test</text><text class="td-sub" x="222" y="53.5">picks steps and order</text>
+<rect class="td-box td-plain" x="408" y="8" width="150" height="64" rx="8"/>
+<text class="td-title" x="422" y="35.5">Run</text><text class="td-sub" x="422" y="53.5">one step at a time</text>
+<rect class="td-box td-plain" x="608" y="8" width="150" height="64" rx="8"/>
+<text class="td-title" x="622" y="35.5">Summary</text><text class="td-sub" x="622" y="53.5">✓ Build succeeded</text>
+</svg>

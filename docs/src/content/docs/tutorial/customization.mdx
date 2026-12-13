@@ -1,0 +1,101 @@
+---
+title: Customize the Output
+description: Change the log level, the form of log lines, the step headings, the summary and the result line, and share the setup.
+---
+
+import HeaderUnderline from '../../../assets/tutorial/header-underline.svg';
+import HeaderLine from '../../../assets/tutorial/header-line.svg';
+import CustomOutput from '../../../assets/tutorial/custom-output.svg';
+
+You can change how your build writes its output. Implement `IConfigureBuild` on the build class, and set what you want in `Configure`. The Greeter build hides Debug messages, so the output of tools only shows when you ask for it:
+
+```csharp title="build/Build.Configure.cs"
+partial class Build : IConfigureBuild
+{
+    public void Configure(BaunConfiguration config) => config
+        .Logging(logging => logging
+            .MinimumLevel(LogLevel.Information));
+}
+```
+
+`--verbosity` still wins over `MinimumLevel`, so `baun --verbosity debug` shows everything.
+
+## Step Headings
+
+`StepHeader` changes the heading above each step. The default is `StepHeaders.Box`, the box you saw in the chapters before. baun has two more:
+
+```csharp
+logging.StepHeader(StepHeaders.Underline)
+```
+
+<HeaderUnderline class="terminal" />
+
+```csharp
+logging.StepHeader(StepHeaders.Line)
+```
+
+<HeaderLine class="terminal" />
+
+You can also write your own heading:
+
+```csharp
+logging.StepHeader(header => header.Out.WriteLine($"[{header.Number}/{header.Count}] {header.Title}"))
+```
+
+## Log Lines, Summary and Result Line
+
+- `OutputTemplate` sets the form of each log line, such as `"[{Level:u3}] {Message}"`.
+- `Summary` sets what writes the table of steps at the end. `_ => { }` leaves it out.
+- `ResultLine` sets what writes the last line.
+
+```csharp
+logging
+    .OutputTemplate("[{Level:u3}] {Message}")
+    .Summary(_ => { })
+    .ResultLine(result => result.Out.WriteLine(result.Succeeded ? "OK" : "FAILED"))
+```
+
+<CustomOutput class="terminal" />
+
+## Write the Log to a File
+
+baun writes messages with [Serilog](https://serilog.net). `Serilog` lets you add more places to write to, called sinks, such as a file. Add the package `Serilog.Sinks.File` to the build project, then:
+
+```csharp
+logging.Serilog(serilog => serilog.WriteTo.File(TempDirectory / "build.log"))
+```
+
+## Hooks in the Configuration
+
+`Configure` can add [hooks](../hooks/) too:
+
+```csharp
+config.OnStepFailed((step, exception) => Log.Warning("{Step} failed: {Message}", step, exception.Message));
+```
+
+## Share Your Setup
+
+To use the same setup in many builds, write it as an extension method, for example in a NuGet package:
+
+```csharp
+public static class AcmeBaunConfiguration
+{
+    public static BaunConfiguration UseAcmeDefaults(this BaunConfiguration config) => config
+        .Logging(logging => logging
+            .MinimumLevel(LogLevel.Information)
+            .StepHeader(StepHeaders.Line));
+}
+```
+
+```csharp
+public void Configure(BaunConfiguration config) => config.UseAcmeDefaults();
+```
+
+A [module](../modules/) can implement `IConfigureBuild` too. baun configures modules first, so the build's own settings win.
+
+## Try It
+
+- Change the step headings to `StepHeaders.Line` and run `baun`.
+- Write your own result line that prints the time the build took: `result.Duration`.
+
+Learn more in [Configuration](../../customization/configuration/), [Console Output](../../customization/console-output/) and [Logging Output](../../customization/logging-output/).

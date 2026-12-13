@@ -1,0 +1,100 @@
+<svg id="tt-help" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 659 1008" width="659" height="1008" role="img" aria-label="Terminal: baun --help">
+<title>$ baun --help
+
+USAGE:
+    baun [steps] [OPTIONS]
+
+STEPS:
+    Lint                                                       
+    Clean                                                      
+    Restore                                                    
+    Compile                                                    
+    Test          Runs when no step is named                   
+    Pack                                                       
+    Ci            Runs Lint, Pack, Zip                         
+    Zip                                                        
+    Greet                                                      
+    Push          Only when IsCIBuild; Requires --nuget-api-key
+    Release       Only when GitHubActions.Tag is not null      
+    SetVersion                                                 
+
+CHANGELOG STEPS:
+    Changelog.Validate    
+    Changelog.Format      
+
+PARAMETERS:
+        --solution &lt;value&gt;         Solution to build (required)         
+        --configuration &lt;value&gt;    Configuration to build               
+        --names &lt;value&gt;...         Names to greet                       
+        --nuget-api-key &lt;value&gt;    API key for pushing packages to NuGet
+
+CHANGELOG PARAMETERS:
+        --changelog.file &lt;value&gt;    Path of the changelog
+
+    Also read from environment variables, such as SOLUTION, and 
+.baun/parameters.json.
+
+OPTIONS:
+    -h, --help                 Prints help information                          
+    -v, --version              Prints version information                       
+        --plan                 Opens the steps that would run, in order, in the 
+                               browser without running them                     
+        --step &lt;name&gt;          Runs a step whose name is also a command of the  
+                               baun tool, such as init                          
+        --skip [&lt;step&gt;]        Skips a step that would run, and can be repeated.
+                               Without a step, skips all steps but the named    
+                               ones                                             
+        --verbosity &lt;level&gt;    Sets the minimum log level: Verbose, Debug       
+                               (default), Information, Warning, Error or Fatal. 
+                               Also read from BAUN_VERBOSITY                    
+
+    Each option also works with the prefix --baun-, such as --baun-plan.</title>
+<style>#tt-help{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-help{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-help .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-help .tt-bar{fill:var(--sl-color-gray-5)}#tt-help .tt-dot{fill:var(--sl-color-gray-4)}#tt-help text{fill:var(--sl-color-white);white-space:pre}#tt-help .tt-faint{fill:var(--sl-color-gray-3)}#tt-help .tt-accent{fill:#6b81ff}#tt-help .tt-green{fill:var(--tt-green)}#tt-help .tt-red{fill:var(--tt-red)}#tt-help .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="658" height="1007" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H650.5 A8,8 0 0 1 658.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="86.13" lengthAdjust="spacingAndGlyphs">baun --help</text>
+<text x="16" y="97" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-accent">USAGE:</text>
+<text x="16" y="116" textLength="70.47" lengthAdjust="spacingAndGlyphs">    baun </text><text x="86.47" y="116" textLength="133.11" lengthAdjust="spacingAndGlyphs" class="tt-faint">[steps] [OPTIONS]</text>
+<text x="16" y="154" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-accent">STEPS:</text>
+<text x="16" y="173" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Lint                                                       </text>
+<text x="16" y="192" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Clean                                                      </text>
+<text x="16" y="211" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Restore                                                    </text>
+<text x="16" y="230" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Compile                                                    </text>
+<text x="16" y="249" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Test          Runs when no step is named                   </text>
+<text x="16" y="268" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Pack                                                       </text>
+<text x="16" y="287" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Ci            Runs Lint, Pack, Zip                         </text>
+<text x="16" y="306" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Zip                                                        </text>
+<text x="16" y="325" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Greet                                                      </text>
+<text x="16" y="344" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Push          Only when IsCIBuild; Requires --nuget-api-key</text>
+<text x="16" y="363" textLength="493.29" lengthAdjust="spacingAndGlyphs">    Release       Only when GitHubActions.Tag is not null      </text>
+<text x="16" y="382" textLength="493.29" lengthAdjust="spacingAndGlyphs">    SetVersion                                                 </text>
+<text x="16" y="420" textLength="125.28" lengthAdjust="spacingAndGlyphs" class="tt-accent">CHANGELOG STEPS:</text>
+<text x="16" y="439" textLength="203.58" lengthAdjust="spacingAndGlyphs">    Changelog.Validate    </text>
+<text x="16" y="458" textLength="203.58" lengthAdjust="spacingAndGlyphs">    Changelog.Format      </text>
+<text x="16" y="496" textLength="86.13" lengthAdjust="spacingAndGlyphs" class="tt-accent">PARAMETERS:</text>
+<text x="16" y="515" textLength="414.99" lengthAdjust="spacingAndGlyphs">        --solution &lt;value&gt;         Solution to build </text><text x="430.99" y="515" textLength="78.3" lengthAdjust="spacingAndGlyphs" class="tt-faint">(required)</text>
+<text x="16" y="534" textLength="563.76" lengthAdjust="spacingAndGlyphs">        --configuration &lt;value&gt;    Configuration to build               </text>
+<text x="16" y="553" textLength="563.76" lengthAdjust="spacingAndGlyphs">        --names &lt;value&gt;...         Names to greet                       </text>
+<text x="16" y="572" textLength="563.76" lengthAdjust="spacingAndGlyphs">        --nuget-api-key &lt;value&gt;    API key for pushing packages to NuGet</text>
+<text x="16" y="610" textLength="164.43" lengthAdjust="spacingAndGlyphs" class="tt-accent">CHANGELOG PARAMETERS:</text>
+<text x="16" y="629" textLength="446.31" lengthAdjust="spacingAndGlyphs">        --changelog.file &lt;value&gt;    Path of the changelog</text>
+<text x="16" y="667" textLength="501.12" lengthAdjust="spacingAndGlyphs">    Also read from environment variables, such as SOLUTION, and </text>
+<text x="16" y="686" textLength="172.26" lengthAdjust="spacingAndGlyphs">.baun/parameters.json.</text>
+<text x="16" y="724" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-accent">OPTIONS:</text>
+<text x="16" y="743" textLength="626.4" lengthAdjust="spacingAndGlyphs">    -h, --help                 Prints help information                          </text>
+<text x="16" y="762" textLength="626.4" lengthAdjust="spacingAndGlyphs">    -v, --version              Prints version information                       </text>
+<text x="16" y="781" textLength="626.4" lengthAdjust="spacingAndGlyphs">        --plan                 Opens the steps that would run, in order, in the </text>
+<text x="16" y="800" textLength="626.4" lengthAdjust="spacingAndGlyphs">                               browser without running them                     </text>
+<text x="16" y="819" textLength="626.4" lengthAdjust="spacingAndGlyphs">        --step &lt;name&gt;          Runs a step whose name is also a command of the  </text>
+<text x="16" y="838" textLength="626.4" lengthAdjust="spacingAndGlyphs">                               baun tool, such as init                          </text>
+<text x="16" y="857" textLength="626.4" lengthAdjust="spacingAndGlyphs">        --skip [&lt;step&gt;]        Skips a step that would run, and can be repeated.</text>
+<text x="16" y="876" textLength="626.4" lengthAdjust="spacingAndGlyphs">                               Without a step, skips all steps but the named    </text>
+<text x="16" y="895" textLength="626.4" lengthAdjust="spacingAndGlyphs">                               ones                                             </text>
+<text x="16" y="914" textLength="626.4" lengthAdjust="spacingAndGlyphs">        --verbosity &lt;level&gt;    Sets the minimum log level: Verbose, Debug       </text>
+<text x="16" y="933" textLength="626.4" lengthAdjust="spacingAndGlyphs">                               (default), Information, Warning, Error or Fatal. </text>
+<text x="16" y="952" textLength="626.4" lengthAdjust="spacingAndGlyphs">                               Also read from BAUN_VERBOSITY                    </text>
+<text x="16" y="990" textLength="563.76" lengthAdjust="spacingAndGlyphs">    Each option also works with the prefix --baun-, such as --baun-plan.</text>
+</svg>

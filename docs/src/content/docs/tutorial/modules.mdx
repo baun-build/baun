@@ -1,0 +1,87 @@
+---
+title: Modules
+description: Share steps and parameters between builds with modules.
+---
+
+import Modules from '../../../assets/tutorial/modules.svg';
+
+Many repositories need the same steps. A **module** is a set of steps and parameters that several builds can use. You write it once, for example in a NuGet package, and plug it into each build.
+
+<Modules class="diagram" />
+
+## Write a Module
+
+A module is a `partial` class with `[Module]`. It has steps and parameters, just like a build. The Greeter build has a module that checks and formats the changelog:
+
+```csharp title="build/Modules/ChangelogSteps.cs"
+[Module(Prefix = "Changelog")]
+public partial class ChangelogSteps
+{
+    [Parameter("Path of the changelog")]
+    public AbsolutePath File = BaunBuild.RootDirectory / "CHANGELOG.md";
+
+    public Step Validate => _ => _
+        .Executes(() =>
+        {
+            Assert.FileExists(File);
+            Assert.True(Changelog.IsValid(File), $"{File.Name} isn't a valid changelog");
+            Log.Information("{File} is valid", File.Name);
+        });
+
+    public Step Format => _ => _
+        .Executes(() =>
+        {
+            Changelog.Format(File);
+            Log.Information("Formatted {File}", File.Name);
+        });
+}
+```
+
+Make the steps `public`, so builds can depend on them.
+
+## Use a Module
+
+Add `[Uses<T>]` to the build class:
+
+```csharp title="build/Build.cs"
+[Entry(nameof(Test))]
+[Uses<ChangelogSteps>]
+partial class Build
+```
+
+Now the build has a property `ChangelogSteps`, and its steps can depend on the module's steps:
+
+```csharp title="build/Build.Release.cs"
+Step Release => _ => _
+    .DependsOn(ChangelogSteps.Validate, Zip)
+    // ...
+```
+
+## Names
+
+The steps and parameters of a module start with its prefix:
+
+```shell
+baun Changelog.Validate --changelog.file NOTES.md
+```
+
+The environment variable is `CHANGELOG_FILE`. `baun --help` lists the steps and parameters of each module in their own section.
+
+## Pass Values to a Module
+
+`[Link]` passes the value of a build parameter on to a module parameter. For example, if a module `DotNetSteps` has its own `Configuration`:
+
+```csharp
+[Parameter("Configuration to build")]
+[Link(nameof(DotNetSteps.Configuration))]
+string Configuration = "Debug";
+```
+
+A module can also be the entry step, such as `[Entry(nameof(ChangelogSteps.Validate))]`, and it can use hooks and [configuration](../customization/) like a build.
+
+## Try It
+
+- Run `baun Changelog.Validate`.
+- Run `baun Changelog.Format` and look at the changes in CHANGELOG.md.
+
+Learn more in [Modules](../../guides/modules/).

@@ -1,0 +1,13 @@
+<svg id="td-modules" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 796 218" width="796" height="218" role="img" aria-label="The ChangelogSteps module has its own steps and parameters, and two builds plug it in with [Uses&lt;ChangelogSteps&gt;]">
+<title>The ChangelogSteps module has its own steps and parameters, and two builds plug it in with [Uses&lt;ChangelogSteps&gt;]</title>
+<style>#td-modules{font-family:var(--__sl-font);font-size:14px;overflow:visible}#td-modules .td-box{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5);stroke-width:1}#td-modules .td-accent{fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent);stroke-width:1.5}#td-modules .td-faint{fill:none;stroke:var(--sl-color-gray-4);stroke-dasharray:4 4}#td-modules .td-code{stroke:var(--sl-color-gray-4)}#td-modules .td-title{fill:var(--sl-color-white);font-weight:600}#td-modules .td-mono{font-family:var(--__sl-font-mono);font-size:13px}#td-modules .td-sub{fill:var(--sl-color-gray-2);font-size:12.5px}#td-modules .td-tag{fill:var(--sl-color-accent);font-size:12px}#td-modules .td-hook{fill:var(--sl-color-accent);font-family:var(--__sl-font-mono);font-size:12.5px}#td-modules .td-edge{fill:none;stroke:var(--sl-color-gray-3);stroke-width:1.5}#td-modules .td-dashed{stroke-dasharray:6 4}#td-modules .td-dotted{stroke-dasharray:1 4;stroke-linecap:round}#td-modules .td-arrow{fill:var(--sl-color-gray-3)}</style>
+<defs><marker id="td-modules-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="td-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="td-edge" d="M398,92 C398,123.5 138,123.5 138,155" marker-end="url(#td-modules-arrow)"/>
+<path class="td-edge" d="M398,92 C398,123.5 658,123.5 658,155" marker-end="url(#td-modules-arrow)"/>
+<rect class="td-box td-accent" x="268" y="8" width="260" height="84" rx="8"/>
+<text class="td-title" x="282" y="27.5">ChangelogSteps</text><text class="td-sub" x="282" y="45.5">Changelog.Validate</text><text class="td-sub" x="282" y="63.5">Changelog.Format</text><text class="td-sub" x="282" y="81.5">--changelog.file</text>
+<rect class="td-box td-code" x="8" y="158" width="260" height="52" rx="8"/>
+<text class="td-title td-mono" x="22" y="179.5">Greeter build</text><text class="td-sub" x="22" y="197.5">[Uses&lt;ChangelogSteps&gt;]</text>
+<rect class="td-box td-code" x="528" y="158" width="260" height="52" rx="8"/>
+<text class="td-title td-mono" x="542" y="179.5">Another build</text><text class="td-sub" x="542" y="197.5">[Uses&lt;ChangelogSteps&gt;]</text>
+</svg>

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A tutorial in the docs that walks through every feature of baun with a sample build, diagrams and terminal screenshots.
+
 ## [0.15.0] - 2026-12-12
 
 ### Added

@@ -1,0 +1,19 @@
+<svg id="td-parameter-sources" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 256" width="596" height="256" role="img" aria-label="baun reads a parameter from the command line, then environment variables, then .baun/parameters.json, and the first one with a value wins">
+<title>baun reads a parameter from the command line, then environment variables, then .baun/parameters.json, and the first one with a value wins</title>
+<style>#td-parameter-sources{font-family:var(--__sl-font);font-size:14px;overflow:visible}#td-parameter-sources .td-box{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5);stroke-width:1}#td-parameter-sources .td-accent{fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent);stroke-width:1.5}#td-parameter-sources .td-faint{fill:none;stroke:var(--sl-color-gray-4);stroke-dasharray:4 4}#td-parameter-sources .td-code{stroke:var(--sl-color-gray-4)}#td-parameter-sources .td-title{fill:var(--sl-color-white);font-weight:600}#td-parameter-sources .td-mono{font-family:var(--__sl-font-mono);font-size:13px}#td-parameter-sources .td-sub{fill:var(--sl-color-gray-2);font-size:12.5px}#td-parameter-sources .td-tag{fill:var(--sl-color-accent);font-size:12px}#td-parameter-sources .td-hook{fill:var(--sl-color-accent);font-family:var(--__sl-font-mono);font-size:12.5px}#td-parameter-sources .td-edge{fill:none;stroke:var(--sl-color-gray-3);stroke-width:1.5}#td-parameter-sources .td-dashed{stroke-dasharray:6 4}#td-parameter-sources .td-dotted{stroke-dasharray:1 4;stroke-linecap:round}#td-parameter-sources .td-arrow{fill:var(--sl-color-gray-3)}</style>
+<defs><marker id="td-parameter-sources-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="td-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="td-edge" d="M268,32 C316.5,32 316.5,128 365,128" marker-end="url(#td-parameter-sources-arrow)"/>
+<path class="td-edge" d="M268,96 C316.5,96 316.5,128 365,128" marker-end="url(#td-parameter-sources-arrow)"/>
+<path class="td-edge" d="M268,160 C316.5,160 316.5,128 365,128" marker-end="url(#td-parameter-sources-arrow)"/>
+<path class="td-edge td-dashed" d="M268,224 C316.5,224 316.5,128 365,128" marker-end="url(#td-parameter-sources-arrow)"/>
+<rect class="td-box td-plain" x="8" y="8" width="260" height="48" rx="8"/>
+<text class="td-title" x="22" y="27.5">1. Command line</text><text class="td-sub" x="22" y="45.5">--configuration Debug</text>
+<rect class="td-box td-plain" x="8" y="72" width="260" height="48" rx="8"/>
+<text class="td-title" x="22" y="91.5">2. Environment variable</text><text class="td-sub" x="22" y="109.5">CONFIGURATION=Debug</text>
+<rect class="td-box td-plain" x="8" y="136" width="260" height="48" rx="8"/>
+<text class="td-title" x="22" y="155.5">3. .baun/parameters.json</text><text class="td-sub" x="22" y="173.5">"Configuration": "Debug"</text>
+<rect class="td-box td-faint" x="8" y="200" width="260" height="48" rx="8"/>
+<text class="td-title" x="22" y="219.5">4. Initial value</text><text class="td-sub" x="22" y="237.5">= Configuration.Release</text>
+<rect class="td-box td-accent" x="368" y="96" width="220" height="64" rx="8"/>
+<text class="td-title" x="382" y="123.5">Configuration</text><text class="td-sub" x="382" y="141.5">first one with a value wins</text>
+</svg>

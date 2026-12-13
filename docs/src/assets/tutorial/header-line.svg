@@ -1,0 +1,26 @@
+<svg id="tt-header-line" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 267" width="440" height="267" role="img" aria-label="Terminal: baun Restore">
+<title>$ baun Restore
+
+── Restore ──────────────
+
+14:03:52 INF › dotnet restore ~/greeter/Greeter.slnx
+                                
+ Step      Status      Duration 
+────────────────────────────────
+ Restore   Succeeded       &lt; 1s 
+                                
+✓ Build succeeded in &lt; 1s</title>
+<style>#tt-header-line{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-header-line{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-header-line .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-header-line .tt-bar{fill:var(--sl-color-gray-5)}#tt-header-line .tt-dot{fill:var(--sl-color-gray-4)}#tt-header-line text{fill:var(--sl-color-white);white-space:pre}#tt-header-line .tt-faint{fill:var(--sl-color-gray-3)}#tt-header-line .tt-accent{fill:#6b81ff}#tt-header-line .tt-green{fill:var(--tt-green)}#tt-header-line .tt-red{fill:var(--tt-red)}#tt-header-line .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="439" height="266" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H431.5 A8,8 0 0 1 439.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="93.96" lengthAdjust="spacingAndGlyphs">baun Restore</text>
+<text x="16" y="97" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-faint">── </text><text x="39.49" y="97" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-accent">Restore</text><text x="94.3" y="97" textLength="117.45" lengthAdjust="spacingAndGlyphs" class="tt-faint"> ──────────────</text>
+<text x="16" y="135" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="135" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="117.79" y="135" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">›</text><text x="133.45" y="135" textLength="289.71" lengthAdjust="spacingAndGlyphs" class="tt-accent">dotnet restore ~/greeter/Greeter.slnx</text>
+<text x="16" y="173" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Step</text><text x="102.13" y="173" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-faint">Status</text><text x="196.09" y="173" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-faint">Duration </text>
+<text x="16" y="192" textLength="250.56" lengthAdjust="spacingAndGlyphs" class="tt-faint">────────────────────────────────</text>
+<text x="23.83" y="211" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-green">Restore</text><text x="102.13" y="211" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="227.41" y="211" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="16" y="249" textLength="195.75" lengthAdjust="spacingAndGlyphs" class="tt-green">✓ Build succeeded in &lt; 1s</text>
+</svg>

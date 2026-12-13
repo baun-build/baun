@@ -1,0 +1,22 @@
+<svg id="tt-custom-output" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 210" width="385" height="210" role="img" aria-label="Terminal: baun Restore">
+<title>$ baun Restore
+
+╭─────────────────────╮
+│ Restore             │
+╰─────────────────────╯
+
+[INF] › dotnet restore ~/greeter/Greeter.slnx
+OK</title>
+<style>#tt-custom-output{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-custom-output{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-custom-output .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-custom-output .tt-bar{fill:var(--sl-color-gray-5)}#tt-custom-output .tt-dot{fill:var(--sl-color-gray-4)}#tt-custom-output text{fill:var(--sl-color-white);white-space:pre}#tt-custom-output .tt-faint{fill:var(--sl-color-gray-3)}#tt-custom-output .tt-accent{fill:#6b81ff}#tt-custom-output .tt-green{fill:var(--tt-green)}#tt-custom-output .tt-red{fill:var(--tt-red)}#tt-custom-output .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="384" height="209" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H376.5 A8,8 0 0 1 384.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="93.96" lengthAdjust="spacingAndGlyphs">baun Restore</text>
+<text x="16" y="97" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="116" textLength="164.43" lengthAdjust="spacingAndGlyphs"> Restore             </text><text x="188.26" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="135" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="173" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">[</text><text x="23.83" y="173" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="47.32" y="173" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-faint">] ›</text><text x="78.64" y="173" textLength="289.71" lengthAdjust="spacingAndGlyphs" class="tt-accent">dotnet restore ~/greeter/Greeter.slnx</text>
+<text x="16" y="192" textLength="15.66" lengthAdjust="spacingAndGlyphs">OK</text>
+</svg>

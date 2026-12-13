@@ -1,0 +1,13 @@
+<svg id="td-ci" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 200" width="566" height="200" role="img" aria-label="The same build runs on your machine and on a CI server, and only the parts that check for CI act differently">
+<title>The same build runs on your machine and on a CI server, and only the parts that check for CI act differently</title>
+<style>#td-ci{font-family:var(--__sl-font);font-size:14px;overflow:visible}#td-ci .td-box{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5);stroke-width:1}#td-ci .td-accent{fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent);stroke-width:1.5}#td-ci .td-faint{fill:none;stroke:var(--sl-color-gray-4);stroke-dasharray:4 4}#td-ci .td-code{stroke:var(--sl-color-gray-4)}#td-ci .td-title{fill:var(--sl-color-white);font-weight:600}#td-ci .td-mono{font-family:var(--__sl-font-mono);font-size:13px}#td-ci .td-sub{fill:var(--sl-color-gray-2);font-size:12.5px}#td-ci .td-tag{fill:var(--sl-color-accent);font-size:12px}#td-ci .td-hook{fill:var(--sl-color-accent);font-family:var(--__sl-font-mono);font-size:12.5px}#td-ci .td-edge{fill:none;stroke:var(--sl-color-gray-3);stroke-width:1.5}#td-ci .td-dashed{stroke-dasharray:6 4}#td-ci .td-dotted{stroke-dasharray:1 4;stroke-linecap:round}#td-ci .td-arrow{fill:var(--sl-color-gray-3)}</style>
+<defs><marker id="td-ci-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="td-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="td-edge" d="M178,100 C216.5,100 216.5,46 255,46" marker-end="url(#td-ci-arrow)"/>
+<path class="td-edge" d="M178,100 C216.5,100 216.5,154 255,154" marker-end="url(#td-ci-arrow)"/>
+<rect class="td-box td-code" x="8" y="68" width="170" height="64" rx="8"/>
+<text class="td-title td-mono" x="22" y="95.5">Build.cs</text><text class="td-sub" x="22" y="113.5">one build</text>
+<rect class="td-box td-plain" x="258" y="8" width="300" height="76" rx="8"/>
+<text class="td-title" x="272" y="32.5">Your machine: baun Pack</text><text class="td-sub" x="272" y="50.5">a heading for each step</text><text class="td-sub" x="272" y="68.5">IsLocalBuild is true</text>
+<rect class="td-box td-accent" x="258" y="116" width="300" height="76" rx="8"/>
+<text class="td-title" x="272" y="140.5">CI server: ./build.sh Pack</text><text class="td-sub" x="272" y="158.5">a log group for each step</text><text class="td-sub" x="272" y="176.5">IsCIBuild is true</text>
+</svg>

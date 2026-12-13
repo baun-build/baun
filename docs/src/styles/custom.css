@@ -314,6 +314,21 @@ html {
 	box-sizing: border-box;
 }
 
+/* Terminal screenshots and diagrams of the Tutorial. They scale down on narrow screens. */
+.sl-markdown-content svg:is(.terminal, .diagram) {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-inline: auto;
+}
+
+.sl-markdown-content svg.diagram {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	box-sizing: border-box;
+}
+
 /* A line above the API section of the sidebar, which holds the generated reference pages. Its Overview links to /api/. */
 .sidebar-content .top-level > li:has(> details a[href='/api/']) {
 	margin-top: 1.4rem;

@@ -1,0 +1,42 @@
+<svg id="tt-greet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 419" width="596" height="419" role="img" aria-label="Terminal: baun Greet --names Ada --names Grace --skip">
+<title>$ baun Greet --names Ada --names Grace --skip
+
+╭─────────────────────╮
+│ Greet               │
+╰─────────────────────╯
+
+14:03:52 INF › dotnet run --project ~/greeter/src/Greeter/Greeter.csproj
+             --configuration Release --no-build -- Ada Grace
+14:03:52 INF Hello, Ada!
+14:03:52 INF Hello, Grace!
+                                   
+ Step         Status      Duration 
+───────────────────────────────────
+ Restore      Skipped            - 
+ SetVersion   Skipped            - 
+ Compile      Skipped            - 
+ Greet        Succeeded       &lt; 1s 
+                                   
+✓ Build succeeded in &lt; 1s</title>
+<style>#tt-greet{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-greet{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-greet .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-greet .tt-bar{fill:var(--sl-color-gray-5)}#tt-greet .tt-dot{fill:var(--sl-color-gray-4)}#tt-greet text{fill:var(--sl-color-white);white-space:pre}#tt-greet .tt-faint{fill:var(--sl-color-gray-3)}#tt-greet .tt-accent{fill:#6b81ff}#tt-greet .tt-green{fill:var(--tt-green)}#tt-greet .tt-red{fill:var(--tt-red)}#tt-greet .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="595" height="418" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H587.5 A8,8 0 0 1 595.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="336.69" lengthAdjust="spacingAndGlyphs">baun Greet --names Ada --names Grace --skip</text>
+<text x="16" y="97" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="116" textLength="164.43" lengthAdjust="spacingAndGlyphs"> Greet               </text><text x="188.26" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="135" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="173" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="173" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="117.79" y="173" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">›</text><text x="133.45" y="173" textLength="446.31" lengthAdjust="spacingAndGlyphs" class="tt-accent">dotnet run --project ~/greeter/src/Greeter/Greeter.csproj</text>
+<text x="117.79" y="192" textLength="368.01" lengthAdjust="spacingAndGlyphs" class="tt-accent">--configuration Release --no-build -- Ada Grace</text>
+<text x="16" y="211" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="211" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="109.96" y="211" textLength="93.96" lengthAdjust="spacingAndGlyphs"> Hello, Ada!</text>
+<text x="16" y="230" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="230" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="109.96" y="230" textLength="109.62" lengthAdjust="spacingAndGlyphs"> Hello, Grace!</text>
+<text x="16" y="268" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Step</text><text x="125.62" y="268" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-faint">Status</text><text x="219.58" y="268" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-faint">Duration </text>
+<text x="16" y="287" textLength="274.05" lengthAdjust="spacingAndGlyphs" class="tt-faint">───────────────────────────────────</text>
+<text x="16" y="306" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Restore</text><text x="125.62" y="306" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-faint">Skipped</text><text x="274.39" y="306" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-faint">- </text>
+<text x="16" y="325" textLength="86.13" lengthAdjust="spacingAndGlyphs" class="tt-faint"> SetVersion</text><text x="125.62" y="325" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-faint">Skipped</text><text x="274.39" y="325" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-faint">- </text>
+<text x="16" y="344" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Compile</text><text x="125.62" y="344" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-faint">Skipped</text><text x="274.39" y="344" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-faint">- </text>
+<text x="23.83" y="363" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-green">Greet</text><text x="125.62" y="363" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="363" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="16" y="401" textLength="195.75" lengthAdjust="spacingAndGlyphs" class="tt-green">✓ Build succeeded in &lt; 1s</text>
+</svg>

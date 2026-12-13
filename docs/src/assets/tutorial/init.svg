@@ -1,0 +1,46 @@
+<svg id="tt-init" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 438" width="628" height="438" role="img" aria-label="Terminal: baun init --project">
+<title>$ baun init --project
+
+✓ Created build/_build.csproj
+✓ Created build/Build.cs
+✓ Created build/Directory.Build.props
+✓ Created build/Directory.Build.targets
+✓ Created build/.editorconfig
+✓ Created build/_build.csproj.DotSettings
+✓ Created .gitignore
+✓ Created build.sh
+✓ Created build.ps1
+✓ Created build.cmd
+✓ Created .baun/parameters.json
+✓ Created .baun/.gitignore
+
+Next steps:
+  baun          Run the entry step                                          
+  baun Compile  Run a specific step                                         
+  ./build.sh    Run without the baun tool or the .NET SDK on Linux and macOS
+  ./build.cmd   Run without the baun tool or the .NET SDK on Windows        </title>
+<style>#tt-init{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-init{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-init .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-init .tt-bar{fill:var(--sl-color-gray-5)}#tt-init .tt-dot{fill:var(--sl-color-gray-4)}#tt-init text{fill:var(--sl-color-white);white-space:pre}#tt-init .tt-faint{fill:var(--sl-color-gray-3)}#tt-init .tt-accent{fill:#6b81ff}#tt-init .tt-green{fill:var(--tt-green)}#tt-init .tt-red{fill:var(--tt-red)}#tt-init .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="627" height="437" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H619.5 A8,8 0 0 1 627.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="148.77" lengthAdjust="spacingAndGlyphs">baun init --project</text>
+<text x="16" y="97" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="97" textLength="219.24" lengthAdjust="spacingAndGlyphs"> Created build/_build.csproj</text>
+<text x="16" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="116" textLength="180.09" lengthAdjust="spacingAndGlyphs"> Created build/Build.cs</text>
+<text x="16" y="135" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="135" textLength="281.88" lengthAdjust="spacingAndGlyphs"> Created build/Directory.Build.props</text>
+<text x="16" y="154" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="154" textLength="297.54" lengthAdjust="spacingAndGlyphs"> Created build/Directory.Build.targets</text>
+<text x="16" y="173" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="173" textLength="219.24" lengthAdjust="spacingAndGlyphs"> Created build/.editorconfig</text>
+<text x="16" y="192" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="192" textLength="313.2" lengthAdjust="spacingAndGlyphs"> Created build/_build.csproj.DotSettings</text>
+<text x="16" y="211" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="211" textLength="148.77" lengthAdjust="spacingAndGlyphs"> Created .gitignore</text>
+<text x="16" y="230" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="230" textLength="133.11" lengthAdjust="spacingAndGlyphs"> Created build.sh</text>
+<text x="16" y="249" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="249" textLength="140.94" lengthAdjust="spacingAndGlyphs"> Created build.ps1</text>
+<text x="16" y="268" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="268" textLength="140.94" lengthAdjust="spacingAndGlyphs"> Created build.cmd</text>
+<text x="16" y="287" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="287" textLength="234.9" lengthAdjust="spacingAndGlyphs"> Created .baun/parameters.json</text>
+<text x="16" y="306" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-green">✓</text><text x="23.83" y="306" textLength="195.75" lengthAdjust="spacingAndGlyphs"> Created .baun/.gitignore</text>
+<text x="16" y="344" textLength="86.13" lengthAdjust="spacingAndGlyphs">Next steps:</text>
+<text x="31.66" y="363" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-accent">baun</text><text x="141.28" y="363" textLength="140.94" lengthAdjust="spacingAndGlyphs" class="tt-faint">Run the entry step</text>
+<text x="31.66" y="382" textLength="93.96" lengthAdjust="spacingAndGlyphs" class="tt-accent">baun Compile</text><text x="141.28" y="382" textLength="148.77" lengthAdjust="spacingAndGlyphs" class="tt-faint">Run a specific step</text>
+<text x="31.66" y="401" textLength="78.3" lengthAdjust="spacingAndGlyphs" class="tt-accent">./build.sh</text><text x="141.28" y="401" textLength="469.8" lengthAdjust="spacingAndGlyphs" class="tt-faint">Run without the baun tool or the .NET SDK on Linux and macOS</text>
+<text x="31.66" y="420" textLength="86.13" lengthAdjust="spacingAndGlyphs" class="tt-accent">./build.cmd</text><text x="141.28" y="420" textLength="407.16" lengthAdjust="spacingAndGlyphs" class="tt-faint">Run without the baun tool or the .NET SDK on Windows</text>
+</svg>

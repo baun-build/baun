@@ -1,0 +1,50 @@
+<svg id="tt-errors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 514" width="628" height="514" role="img" aria-label="Terminal: baun Changelog.Validate --changelog.file NOTES.md">
+<title>$ baun Changelog.Validate --changelog.file NOTES.md
+
+╭─────────────────────╮
+│ Changelog.Validate  │
+╰─────────────────────╯
+
+14:03:52 ERR Assertion failed: file ~/greeter/NOTES.md doesn't exist
+14:03:52 ERR Step Changelog.Validate failed
+14:03:52 INF Run the build again with --verbosity debug to see the output of
+             every tool
+
+╭─────────────────────╮
+│ Errors and Warnings │
+╰─────────────────────╯
+
+14:03:52 ERR Changelog.Validate: Assertion failed: file ~/greeter/NOTES.md
+             doesn't exist
+14:03:52 ERR Changelog.Validate: Step Changelog.Validate failed
+                                        
+ Step                 Status   Duration 
+────────────────────────────────────────
+ Changelog.Validate   Failed       &lt; 1s 
+                                        
+✗ Build failed after &lt; 1s</title>
+<style>#tt-errors{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-errors{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-errors .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-errors .tt-bar{fill:var(--sl-color-gray-5)}#tt-errors .tt-dot{fill:var(--sl-color-gray-4)}#tt-errors text{fill:var(--sl-color-white);white-space:pre}#tt-errors .tt-faint{fill:var(--sl-color-gray-3)}#tt-errors .tt-accent{fill:#6b81ff}#tt-errors .tt-green{fill:var(--tt-green)}#tt-errors .tt-red{fill:var(--tt-red)}#tt-errors .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="627" height="513" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H619.5 A8,8 0 0 1 627.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="383.67" lengthAdjust="spacingAndGlyphs">baun Changelog.Validate --changelog.file NOTES.md</text>
+<text x="16" y="97" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="116" textLength="164.43" lengthAdjust="spacingAndGlyphs"> Changelog.Validate  </text><text x="188.26" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="135" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="173" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="173" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="109.96" y="173" textLength="438.48" lengthAdjust="spacingAndGlyphs"> Assertion failed: file ~/greeter/NOTES.md doesn't exist</text>
+<text x="16" y="192" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="192" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="109.96" y="192" textLength="46.98" lengthAdjust="spacingAndGlyphs"> Step </text><text x="156.94" y="192" textLength="140.94" lengthAdjust="spacingAndGlyphs" class="tt-accent">Changelog.Validate</text><text x="297.88" y="192" textLength="54.81" lengthAdjust="spacingAndGlyphs"> failed</text>
+<text x="16" y="211" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="211" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="109.96" y="211" textLength="501.12" lengthAdjust="spacingAndGlyphs"> Run the build again with --verbosity debug to see the output of</text>
+<text x="117.79" y="230" textLength="78.3" lengthAdjust="spacingAndGlyphs">every tool</text>
+<text x="16" y="268" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="287" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="287" textLength="164.43" lengthAdjust="spacingAndGlyphs"> Errors and Warnings </text><text x="188.26" y="287" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="306" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="344" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="344" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="117.79" y="344" textLength="148.77" lengthAdjust="spacingAndGlyphs" class="tt-faint">Changelog.Validate:</text><text x="266.56" y="344" textLength="328.86" lengthAdjust="spacingAndGlyphs"> Assertion failed: file ~/greeter/NOTES.md</text>
+<text x="117.79" y="363" textLength="101.79" lengthAdjust="spacingAndGlyphs">doesn't exist</text>
+<text x="16" y="382" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="382" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="117.79" y="382" textLength="148.77" lengthAdjust="spacingAndGlyphs" class="tt-faint">Changelog.Validate:</text><text x="266.56" y="382" textLength="46.98" lengthAdjust="spacingAndGlyphs"> Step </text><text x="313.54" y="382" textLength="140.94" lengthAdjust="spacingAndGlyphs" class="tt-accent">Changelog.Validate</text><text x="454.48" y="382" textLength="54.81" lengthAdjust="spacingAndGlyphs"> failed</text>
+<text x="16" y="420" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Step</text><text x="188.26" y="420" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-faint">Status</text><text x="258.73" y="420" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-faint">Duration </text>
+<text x="16" y="439" textLength="313.2" lengthAdjust="spacingAndGlyphs" class="tt-faint">────────────────────────────────────────</text>
+<text x="23.83" y="458" textLength="140.94" lengthAdjust="spacingAndGlyphs" class="tt-red">Changelog.Validate</text><text x="188.26" y="458" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-red">Failed</text><text x="290.05" y="458" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-red">&lt; 1s</text>
+<text x="16" y="496" textLength="195.75" lengthAdjust="spacingAndGlyphs" class="tt-red">✗ Build failed after &lt; 1s</text>
+</svg>

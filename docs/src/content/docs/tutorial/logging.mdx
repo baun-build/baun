@@ -1,0 +1,49 @@
+---
+title: Logging
+description: Write messages from your steps, find errors and warnings quickly and choose how much you see.
+---
+
+import Errors from '../../../assets/tutorial/errors.svg';
+import Verbosity from '../../../assets/tutorial/verbosity.svg';
+
+`Log` writes messages from your steps. It has a method for each level, from the least to the most important: Verbose, Debug, Information, Warning, Error and Fatal.
+
+```csharp title="build/Build.Versioning.cs"
+Log.Information("Version is {Version}", Version);
+```
+
+```text
+14:03:52 INF Version is 1.1.0
+```
+
+## Message Templates
+
+Write values as `{Name}` in the message, and pass them after it, in the same order. Don't use `$"..."` strings. With templates, baun highlights the values, and numbers and dates look the same on every computer.
+
+```csharp
+Log.Warning("Skipped {Count} projects", skipped.Count);
+Log.Error(exception, "Upload of {File} failed", file);   // writes the exception too
+```
+
+## Errors and Warnings at the End
+
+A long log makes problems hard to find. So before the summary, baun repeats every warning and error, with the step it came from:
+
+<Errors class="terminal" />
+
+This run failed on purpose: it asked the changelog module (see [Modules](../modules/)) to check a file that doesn't exist.
+
+## Choose How Much You See
+
+`--verbosity` sets the lowest level that is written. For example, `--verbosity warning` shows only warnings and errors, so the messages of SetVersion are hidden:
+
+<Verbosity class="terminal" />
+
+On a CI server, set the environment variable `BAUN_VERBOSITY` instead. The default level is Debug, which includes the output of tools. The Greeter build sets its own default (see [Customize the Output](../customization/)).
+
+## Try It
+
+- Add `Log.Warning("Just a test")` to a step, run it, and find the warning at the end.
+- Run `baun --verbosity debug` and compare the output.
+
+Learn more in [Logging](../../guides/logging/).

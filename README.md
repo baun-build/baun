@@ -56,6 +56,7 @@ NUKE showed how well it works to treat a build as a regular C# program. However,
 
 ## Documentation
 
+- [Tutorial](https://baun.dev/tutorial/setup/): a step-by-step walk through every feature of baun, from the first build to CI and customization
 - [Concept](https://baun.dev/guides/concept/): steps, dependencies, the entry step and how a run works
 - [Control Flow](https://baun.dev/guides/control-flow/): conditions, ordering, triggers, failure handling and skipping steps
 - [Assertions](https://baun.dev/guides/assertions/): check values in steps, inline on text and collections too, and fail a step on purpose

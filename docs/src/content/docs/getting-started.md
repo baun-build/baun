@@ -40,6 +40,7 @@ description: Install the baun CLI, create a build and run it.
 
 ## Next Steps
 
+- [Tutorial](../tutorial/setup/): learn every feature of baun step by step, with a sample build
 - [Concept](../guides/concept/): how steps, dependencies and a run work
 - [Control Flow](../guides/control-flow/): conditions, ordering, triggers and failures
 - [Parameters](../guides/parameters/): pass values such as a configuration or an API key

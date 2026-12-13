@@ -1,0 +1,63 @@
+<svg id="tt-requires" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 643 628" width="643" height="628" role="img" aria-label="Terminal: CI=true baun Push">
+<title>$ CI=true baun Push
+
+…
+14:03:54 INF › dotnet pack ~/greeter/Greeter.slnx --configuration Release
+             --output ~/greeter/artifacts --no-build -p:Version=1.1.0
+14:03:55 ERR Step Push requires parameter nuget-api-key. Pass --nuget-api-key,
+             set NUGET_API_KEY or add it to .baun/parameters.json.
+14:03:55 ERR Step Push failed
+14:03:55 INF Run the build again with --verbosity debug to see the output of
+             every tool
+
+╭─────────────────────╮
+│ Errors and Warnings │
+╰─────────────────────╯
+
+14:03:55 ERR Push: Step Push requires parameter nuget-api-key. Pass
+             --nuget-api-key, set NUGET_API_KEY or add it to
+             .baun/parameters.json.
+14:03:55 ERR Push: Step Push failed
+                                   
+ Step         Status      Duration 
+───────────────────────────────────
+ Restore      Succeeded       &lt; 1s 
+ SetVersion   Succeeded       &lt; 1s 
+ Compile      Succeeded       &lt; 1s 
+ Test         Succeeded         2s 
+ Pack         Succeeded       &lt; 1s 
+ Push         Failed          &lt; 1s 
+                                   
+✗ Build failed after 6s</title>
+<style>#tt-requires{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-requires{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-requires .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-requires .tt-bar{fill:var(--sl-color-gray-5)}#tt-requires .tt-dot{fill:var(--sl-color-gray-4)}#tt-requires text{fill:var(--sl-color-white);white-space:pre}#tt-requires .tt-faint{fill:var(--sl-color-gray-3)}#tt-requires .tt-accent{fill:#6b81ff}#tt-requires .tt-green{fill:var(--tt-green)}#tt-requires .tt-red{fill:var(--tt-red)}#tt-requires .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="642" height="627" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H634.5 A8,8 0 0 1 642.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="133.11" lengthAdjust="spacingAndGlyphs">CI=true baun Push</text>
+<text x="16" y="97" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">…</text>
+<text x="16" y="116" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:54</text><text x="86.47" y="116" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="117.79" y="116" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">›</text><text x="133.45" y="116" textLength="454.14" lengthAdjust="spacingAndGlyphs" class="tt-accent">dotnet pack ~/greeter/Greeter.slnx --configuration Release</text>
+<text x="117.79" y="135" textLength="438.48" lengthAdjust="spacingAndGlyphs" class="tt-accent">--output ~/greeter/artifacts --no-build -p:Version=1.1.0</text>
+<text x="16" y="154" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:55</text><text x="86.47" y="154" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="109.96" y="154" textLength="516.78" lengthAdjust="spacingAndGlyphs"> Step Push requires parameter nuget-api-key. Pass --nuget-api-key,</text>
+<text x="117.79" y="173" textLength="414.99" lengthAdjust="spacingAndGlyphs">set NUGET_API_KEY or add it to .baun/parameters.json.</text>
+<text x="16" y="192" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:55</text><text x="86.47" y="192" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="109.96" y="192" textLength="46.98" lengthAdjust="spacingAndGlyphs"> Step </text><text x="156.94" y="192" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-accent">Push</text><text x="188.26" y="192" textLength="54.81" lengthAdjust="spacingAndGlyphs"> failed</text>
+<text x="16" y="211" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:55</text><text x="86.47" y="211" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-accent">INF</text><text x="109.96" y="211" textLength="501.12" lengthAdjust="spacingAndGlyphs"> Run the build again with --verbosity debug to see the output of</text>
+<text x="117.79" y="230" textLength="78.3" lengthAdjust="spacingAndGlyphs">every tool</text>
+<text x="16" y="268" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╭─────────────────────╮</text>
+<text x="16" y="287" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text><text x="23.83" y="287" textLength="164.43" lengthAdjust="spacingAndGlyphs"> Errors and Warnings </text><text x="188.26" y="287" textLength="7.83" lengthAdjust="spacingAndGlyphs" class="tt-faint">│</text>
+<text x="16" y="306" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-faint">╰─────────────────────╯</text>
+<text x="16" y="344" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:55</text><text x="86.47" y="344" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="117.79" y="344" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-faint">Push:</text><text x="156.94" y="344" textLength="383.67" lengthAdjust="spacingAndGlyphs"> Step Push requires parameter nuget-api-key. Pass</text>
+<text x="117.79" y="363" textLength="368.01" lengthAdjust="spacingAndGlyphs">--nuget-api-key, set NUGET_API_KEY or add it to</text>
+<text x="117.79" y="382" textLength="172.26" lengthAdjust="spacingAndGlyphs">.baun/parameters.json.</text>
+<text x="16" y="401" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:55</text><text x="86.47" y="401" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="117.79" y="401" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-faint">Push:</text><text x="156.94" y="401" textLength="46.98" lengthAdjust="spacingAndGlyphs"> Step </text><text x="203.92" y="401" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-accent">Push</text><text x="235.24" y="401" textLength="54.81" lengthAdjust="spacingAndGlyphs"> failed</text>
+<text x="16" y="439" textLength="39.15" lengthAdjust="spacingAndGlyphs" class="tt-faint"> Step</text><text x="125.62" y="439" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-faint">Status</text><text x="219.58" y="439" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-faint">Duration </text>
+<text x="16" y="458" textLength="274.05" lengthAdjust="spacingAndGlyphs" class="tt-faint">───────────────────────────────────</text>
+<text x="23.83" y="477" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-green">Restore</text><text x="125.62" y="477" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="477" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="23.83" y="496" textLength="78.3" lengthAdjust="spacingAndGlyphs" class="tt-green">SetVersion</text><text x="125.62" y="496" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="496" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="23.83" y="515" textLength="54.81" lengthAdjust="spacingAndGlyphs" class="tt-green">Compile</text><text x="125.62" y="515" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="515" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="23.83" y="534" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">Test</text><text x="125.62" y="534" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="266.56" y="534" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-green">2s</text>
+<text x="23.83" y="553" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">Pack</text><text x="125.62" y="553" textLength="70.47" lengthAdjust="spacingAndGlyphs" class="tt-green">Succeeded</text><text x="250.9" y="553" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-green">&lt; 1s</text>
+<text x="23.83" y="572" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-red">Push</text><text x="125.62" y="572" textLength="46.98" lengthAdjust="spacingAndGlyphs" class="tt-red">Failed</text><text x="250.9" y="572" textLength="31.32" lengthAdjust="spacingAndGlyphs" class="tt-red">&lt; 1s</text>
+<text x="16" y="610" textLength="180.09" lengthAdjust="spacingAndGlyphs" class="tt-red">✗ Build failed after 6s</text>
+</svg>

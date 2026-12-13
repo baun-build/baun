@@ -1,0 +1,86 @@
+---
+title: Run in CI
+description: Run the same build on a CI server, publish packages and create GitHub releases with notes from the changelog.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Ci from '../../../assets/tutorial/ci.svg';
+
+A CI server runs your build after each push. With baun, it runs the same build as your computer. You don't write steps twice, once in C# and once in YAML.
+
+<Ci class="diagram" />
+
+## Run the Build in CI
+
+On a CI server, baun or even .NET may not be installed. The bootstrap scripts that `baun init` created take care of that: they install the .NET SDK if needed, and run the build. This is a GitHub Actions workflow for the Greeter build:
+
+```yaml title=".github/workflows/build.yml"
+on: [push]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: ./build.sh Ci Push Release
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BAUN_VERBOSITY: information
+```
+
+The API key and the token come from secrets of the repository, as environment variables. On CI, baun writes each step in a group you can fold, in place of the headings.
+
+## Check for CI
+
+`IsCIBuild` is true on a CI server, and `IsLocalBuild` on your computer. That's why Push only runs in CI:
+
+```csharp
+.OnlyWhen(() => IsCIBuild)
+```
+
+`CIProvider.Current` tells you which CI server it is: GitHub Actions, Azure Pipelines, GitLab or TeamCity.
+
+<Aside type="tip">
+To try a CI run on your computer, set `CI=true`, such as `CI=true baun Push`.
+</Aside>
+
+## Create a GitHub Release
+
+When you push a tag, such as `v1.1.0`, the Release step creates a GitHub release. It takes the notes from the changelog and adds the zip file:
+
+```csharp title="build/Build.Release.cs"
+Step Release => _ => _
+    .DependsOn(ChangelogSteps.Validate, Zip)
+    .OnlyWhen(() => GitHubActions.Tag is not null)
+    .Executes(() =>
+    {
+        string tag = GitHubActions.Tag!;
+        string notes = Changelog.Read().GetReleaseNotes(tag.TrimStart('v'));
+
+        var release = new GitHubRelease { Tag = tag, Notes = notes }
+            .AddAssets(ArtifactsDirectory.GlobFiles("*.zip"));
+
+        GitHubReleases.CreateOrUpdate(release);
+
+        GitHubActions.SetOutput("release-url", release.Url!.ToString());
+        GitHubActions.AppendStepSummary($"Released [{tag}]({release.Url})");
+    });
+```
+
+- `GitHubActions` reads the values of the workflow run, such as `Tag`, `Sha` and `Token`.
+- `Changelog.Read()` reads `CHANGELOG.md` in the [Keep a Changelog](https://keepachangelog.com/) format.
+- `GitHubReleases.CreateOrUpdate` creates the release, or updates it if it exists, so you can run the step again.
+- `SetOutput` passes a value to later steps of the workflow, and `AppendStepSummary` adds Markdown to the summary page of the run.
+
+## Try It
+
+- Add the workflow above to a repository and push it.
+- Run `baun Push --plan` to see what Push runs.
+
+Learn more in [CI](../../guides/ci/) and [Running Without the .NET SDK](../../reference/cli/#running-without-the-net-sdk).

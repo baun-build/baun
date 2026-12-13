@@ -1,0 +1,120 @@
+---
+title: Control the Flow
+description: Run steps only when a condition is true, set their order, trigger steps, go on after a failure and skip steps.
+---
+
+import Ordering from '../../../assets/control-flow/ordering.svg';
+import Triggers from '../../../assets/control-flow/triggers.svg';
+import ProceedAfterFailure from '../../../assets/control-flow/proceed-after-failure.svg';
+import AlwaysRuns from '../../../assets/control-flow/always-runs.svg';
+import Condition from '../../../assets/tutorial/condition.svg';
+import Skip from '../../../assets/tutorial/skip.svg';
+
+`DependsOn` is not the only way to control your steps. This chapter shows the others.
+
+| Call | What it does |
+| --- | --- |
+| `OnlyWhen` | Runs the step only when a condition is true |
+| `Before`, `After` | Sets the order of two steps, without a dependency |
+| `Triggers`, `TriggeredBy` | Runs another step after this one |
+| `ProceedAfterFailure` | Lets the build go on when this step fails |
+| `AlwaysRuns` | Runs the step even when an earlier step failed |
+
+## Run a Step Only Sometimes
+
+The Push step uploads packages. It should only do that on a CI server, not on your computer. `OnlyWhen` takes a condition:
+
+```csharp title="build/Build.Release.cs"
+Step Push => _ => _
+    .DependsOn(Pack)
+    .OnlyWhen(() => IsCIBuild)
+    .Requires(() => NuGetApiKey)
+    .Executes(() => { /* ... */ });
+```
+
+On your computer, baun skips Push and tells you why:
+
+<Condition class="terminal" />
+
+baun checks the condition right before the step starts. Steps that depend on a skipped step still run.
+
+## Set the Order
+
+Clean deletes the output of earlier builds. It must run before Restore, but only when you ask for it. Restore shouldn't need it. `Before` sets the order without a dependency:
+
+```csharp title="build/Build.cs"
+Step Clean => _ => _
+    .Before(Restore)
+    .Executes(() =>
+    {
+        ArtifactsDirectory.CreateOrCleanDirectory();
+        DotNet.Clean(s => s.Solution(Solution).Configuration(Configuration));
+    });
+```
+
+`baun Restore` runs only Restore. `baun Restore Clean` runs Clean first. `After` is the same, seen from the other step:
+
+<Ordering class="flow-diagram" />
+
+## Trigger a Step
+
+`Triggers` adds a step to the run after the current one. For example, to send a message after each publish:
+
+```csharp
+Step Publish => _ => _
+    .Triggers(Notify)
+    .Executes(() => { });
+```
+
+<Triggers class="flow-diagram" />
+
+`TriggeredBy` is the same, written on the other step: `Notify` with `.TriggeredBy(Publish)`.
+
+## Go On After a Failure
+
+Normally, the first failing step stops the build. The Lint step checks the format of the code. A format problem shouldn't stop the tests, so Lint uses `ProceedAfterFailure`:
+
+```csharp title="build/Build.Checks.cs"
+Step Lint => _ => _
+    .ProceedAfterFailure()
+    .Executes(() =>
+    {
+        DotNet.Command(s => s.WithArguments("format", Solution, "--verify-no-changes"));
+    });
+```
+
+When Lint fails, the other steps still run. Only the steps that depend on Lint are skipped. The build still fails at the end:
+
+<ProceedAfterFailure class="flow-diagram" />
+
+## Always Run a Step
+
+A step with `AlwaysRuns` runs even after a failure. Use it to clean up or to upload log files:
+
+```csharp
+Step UploadLogs => _ => _
+    .After(Test)
+    .AlwaysRuns()
+    .Executes(() => { });
+```
+
+<AlwaysRuns class="flow-diagram" />
+
+## Skip Steps
+
+`--skip` skips a step for one run. For example, to pack without running the tests:
+
+```shell
+baun Pack --skip Test
+```
+
+<Skip class="terminal" />
+
+`--skip` without a step name skips everything except the steps you name. So `baun Pack --skip` runs only Pack.
+
+## Try It
+
+- Run `baun Push` and find the line that says why Push is skipped.
+- Run `baun Pack --skip Test --plan` to see the plan without Test.
+
+Learn more in [Control Flow](../../guides/control-flow/).

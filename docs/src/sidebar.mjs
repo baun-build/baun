@@ -5,6 +5,23 @@ import api from './api-sidebar.json' with { type: 'json' };
 export const sidebar = [
 	{ label: 'Getting Started', slug: 'getting-started' },
 	{
+		label: 'Tutorial',
+		items: [
+			'tutorial/setup',
+			'tutorial/steps',
+			'tutorial/control-flow',
+			'tutorial/parameters',
+			'tutorial/files',
+			'tutorial/tools',
+			'tutorial/logging',
+			'tutorial/hooks',
+			'tutorial/modules',
+			'tutorial/ci',
+			'tutorial/customization',
+			'tutorial/next-steps',
+		],
+	},
+	{
 		label: 'Guides',
 		items: [
 			'guides/concept',

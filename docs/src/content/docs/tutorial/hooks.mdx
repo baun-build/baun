@@ -1,0 +1,86 @@
+---
+title: Share Values and Use Hooks
+description: Pass values from one step to the next, understand the order of a run, react to events with hooks and cancel a build.
+---
+
+import Lifecycle from '../../../assets/tutorial/lifecycle.svg';
+
+## Share Values Between Steps
+
+All steps of a run share one build object. So a step can store a value in a field, and the steps after it can read it. SetVersion finds the version, and Compile, Pack and Zip use it:
+
+```csharp title="build/Build.Versioning.cs"
+partial class Build
+{
+    string Version = "0.1.0";
+
+    Step SetVersion => _ => _
+        .Executes(() =>
+        {
+            if (Git.GetCurrentTag() is { } tag)
+            {
+                Version = tag.TrimStart('v');
+            }
+
+            Log.Information("Version is {Version}", Version);
+        });
+}
+```
+
+Compile depends on SetVersion. That's important: only then does `baun Compile` run SetVersion first.
+
+## How a Run Works
+
+Each run goes through the same stages. At each stage, you can run your own code with a **hook**:
+
+<Lifecycle class="diagram" />
+
+Because baun reads all parameters and checks all requirements first, a typo or a missing value stops the build before any step runs.
+
+## Hooks
+
+To use a hook, implement its interface on the build class. The Greeter build gives a tip when the build fails:
+
+```csharp title="build/Build.Hooks.cs"
+partial class Build : IOnBuildFailed
+{
+    public Task OnBuildFailedAsync()
+    {
+        Log.Information("Run the build again with --verbosity debug to see the output of every tool");
+        return Task.CompletedTask;
+    }
+}
+```
+
+You saw this message in [Logging](../logging/). Other hooks are `IOnStepStarted`, `IOnStepFailed`, `IOnBuildSucceeded` and more. [Hooks](../../guides/hooks/) lists them all.
+
+## Cancel a Build
+
+Press Ctrl+C to cancel a build. The running step gets a canceled token, and no other step starts. Press Ctrl+C again to stop at once.
+
+To stop a tool when you cancel, take the token in `Executes` and pass it on:
+
+```csharp title="build/Build.cs"
+Step Test => _ => _
+    .DependsOn(Compile)
+    .Executes(ct =>
+    {
+        DotNet.Test(s => s.Solution(Solution).Configuration(Configuration).NoBuild(), ct);
+    });
+```
+
+## Your Own Entry Point
+
+You don't need a `Main` method: baun adds one for you. To run code before or after the whole build, write it yourself:
+
+```csharp
+Log.Information("Starting");
+await BaunBuild.RunAsync<Build>();
+```
+
+## Try It
+
+- Make a step throw an exception, run it, and find the tip from the hook.
+- Run `baun Test` and press Ctrl+C while the tests run.
+
+Learn more in [Concept](../../guides/concept/#how-a-run-works) and [Hooks](../../guides/hooks/).

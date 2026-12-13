@@ -1,0 +1,111 @@
+---
+title: Steps
+description: Write steps, make them depend on each other, pick the entry step and see the plan.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Steps from '../../../assets/tutorial/steps.svg';
+import Help from '../../../assets/tutorial/help.svg';
+
+A step is one piece of work, such as "compile the code". In this chapter, you write the main steps of the Greeter build.
+
+## Write a Step
+
+Open `build/Build.cs` and replace its content with this:
+
+```csharp title="build/Build.cs"
+[Entry(nameof(Test))]
+partial class Build
+{
+    Step Restore => _ => _
+        .Executes(() =>
+        {
+            DotNet.Restore(s => s.Solution(Solution));
+        });
+
+    Step Compile => _ => _
+        .DependsOn(Restore, SetVersion)
+        .Executes(() =>
+        {
+            DotNet.Build(s => s
+                .Solution(Solution)
+                .Configuration(Configuration)
+                .NoRestore()
+                .Version(Version));
+        });
+
+    Step Test => _ => _
+        .DependsOn(Compile)
+        .Executes(ct =>
+        {
+            DotNet.Test(s => s.Solution(Solution).Configuration(Configuration).NoBuild(), ct);
+        });
+}
+```
+
+Each step is a property of type `Step`. Its name is the name of the property. Read a step from top to bottom:
+
+- `Step Compile => _ => _` gives the step its name.
+- `.DependsOn(Restore, SetVersion)` says which steps must run first.
+- `.Executes(...)` holds the work of the step.
+
+`DotNet.Build` runs `dotnet build` for you. You learn more about it in [Run Tools](../tools/). `Solution`, `Configuration` and `Version` are values you add in later chapters.
+
+The `[Entry]` attribute names the step that runs when you type only `baun`. Here, that's Test.
+
+<Aside type="tip">
+Type `_.` in your editor to see every option of a step.
+</Aside>
+
+## Dependencies
+
+`DependsOn` builds a graph of your steps. This is the graph of the Greeter build:
+
+<Steps class="diagram" />
+
+When you run `baun Test`, baun runs Restore and SetVersion, then Compile, then Test. Each step runs only once, even when several steps depend on it. If you misspell a step, the compiler tells you, because steps are normal C# properties.
+
+## Run Steps
+
+```shell
+baun              # runs the entry step, Test
+baun Compile      # runs Compile and the steps it depends on
+baun test         # names ignore case
+baun Clean Test   # runs Clean, then Test
+```
+
+## Group Steps
+
+A step without `Executes` is a group. It only runs the steps it depends on:
+
+```csharp title="build/Build.cs"
+Step Ci => _ => _
+    .DependsOn(Lint, Pack, Zip);
+```
+
+`baun Ci` runs Lint, Pack and Zip, and all the steps they need.
+
+## Split the Build into Files
+
+The class is `partial`, so you can spread it over many files. The Greeter build has one file for each topic, such as `Build.Parameters.cs` and `Build.Release.cs`. Steps in one file can depend on steps in any other file.
+
+## See All Steps
+
+`baun --help` lists your steps and [parameters](../parameters/):
+
+<Help class="terminal" />
+
+## See the Plan
+
+`baun --plan` opens a picture of your steps in the browser, without running them. Name a step to see what it would run, such as `baun Pack --plan`:
+
+![The plan of baun Pack: Restore, SetVersion, Compile, Test and Pack are numbered in the order they run, and the other steps are dimmed](../../../assets/tutorial/plan.png)
+
+The numbered steps run, in this order. A solid line is a dependency, and a dashed line only sets an order (see the [next chapter](../control-flow/)).
+
+## Try It
+
+- Run `baun Compile` and look at the summary.
+- Run `baun Pack --plan` and hover a step.
+
+Learn more in [Concept](../../guides/concept/).

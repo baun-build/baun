@@ -1,0 +1,38 @@
+---
+title: Next Steps
+description: Finish the tutorial. Debug a build, keep baun up to date and find more help.
+---
+
+You now know every part of baun. Your build compiles, tests, packs, zips and releases the Greeter app, on your computer and in CI. Here are some tips for what comes next.
+
+## Debug Your Build
+
+A project build is a normal console app. Open `build/_build.csproj` in your editor, set a breakpoint in a step, and start debugging. Pass the step as a program argument, such as `Pack --configuration Debug`. See [Debugging a Build](../../guides/project-or-single-file/#debugging-a-build).
+
+## Keep baun Up to Date
+
+The baun tool and the Baun package of your build have their own versions. To update both:
+
+```shell
+dotnet tool update --global Baun.Cli   # the tool
+dotnet package add Baun --project build # the package of the build
+baun init                               # updates the bootstrap scripts
+```
+
+Read the [changelog](https://github.com/sandrofigo/baun/blob/main/CHANGELOG.md) before you update. See [Updating baun](../../reference/cli/#updating-baun).
+
+## Coming from NUKE
+
+If you have a NUKE build, see [Migrating from NUKE](../../guides/migrating-from-nuke/). It maps the NUKE API to baun.
+
+## Let an AI Agent Help
+
+Point your AI agent to [baun.dev/llms.txt](https://baun.dev/llms.txt). It lists every page of these docs as Markdown.
+
+## Look Things Up
+
+- [Guides](../../guides/concept/): each topic of this tutorial in full detail
+- [baun CLI](../../reference/cli/): all commands and options
+- [Diagnostics](../../reference/diagnostics/): the compiler errors and warnings of baun
+- [API Reference](../../api/): every type and member
+- [The finished Greeter build](https://github.com/sandrofigo/baun/tree/main/samples/tutorial)

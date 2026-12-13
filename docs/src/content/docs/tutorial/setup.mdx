@@ -1,0 +1,77 @@
+---
+title: Set Up a Build
+description: Start the tutorial. Install baun, create a build and run it for the first time.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Overview from '../../../assets/tutorial/overview.svg';
+import Init from '../../../assets/tutorial/init.svg';
+import FirstRun from '../../../assets/tutorial/first-run.svg';
+
+This tutorial takes you through every part of baun, one step at a time. You write a build for a small app called Greeter. Greeter prints "Hello" to people, and it has a test. By the end, your build compiles, tests, packs and zips the app, and publishes a release from CI.
+
+Each chapter adds a little to the build. The finished build is in [samples/tutorial](https://github.com/sandrofigo/baun/tree/main/samples/tutorial) on GitHub, so you can look at all of it at any time.
+
+## What baun Does
+
+<Overview class="diagram" />
+
+You write your build in C#. A build is a list of **steps**, such as Compile or Test. You tell baun which step to run, and baun runs it, together with the steps it needs, in the right order. At the end, it shows you what happened.
+
+## What You Need
+
+- The [.NET 10 SDK](https://dotnet.microsoft.com/download) or later
+- A terminal
+- An editor for C#, such as Visual Studio, Rider or VS Code
+
+## Install baun
+
+Install the baun command-line tool once on your computer:
+
+```shell
+dotnet tool install --global Baun.Cli
+```
+
+## Create the Build
+
+Open a terminal in the root folder of your repository and run:
+
+```shell
+baun init --project
+```
+
+<Init class="terminal" />
+
+baun creates these files:
+
+| File | What it's for |
+| --- | --- |
+| `build/Build.cs` | Your steps. You edit this file the most. |
+| `build/_build.csproj` | The project of the build. It references the Baun package. |
+| `build.sh`, `build.cmd`, `build.ps1` | Run the build on a computer without baun or .NET, such as a CI server. |
+| `.baun/parameters.json` | Values for your build, see [Parameters](../parameters/). |
+
+<Aside type="tip">
+For a very small build, run `baun init --single-file` instead. It puts everything in one `Build.cs` file. See [Project or Single File](../../guides/project-or-single-file/).
+</Aside>
+
+## Run the Build
+
+Run `baun` in the same folder:
+
+```shell
+baun
+```
+
+baun runs each step under a heading. At the end, it shows a summary of all steps:
+
+<FirstRun class="terminal" />
+
+Your new build has sample steps that only print a message. The output above comes from the finished Greeter build, which runs real tools. In the next chapter, you write these steps yourself.
+
+## Try It
+
+- Run `baun --version` to see which version of baun you use.
+- Open `build/Build.cs` and look at the sample steps.
+
+Next, learn how to write [steps](../steps/).

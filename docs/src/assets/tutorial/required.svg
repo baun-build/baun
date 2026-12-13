@@ -1,0 +1,15 @@
+<svg id="tt-required" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 635 134" width="635" height="134" role="img" aria-label="Terminal: baun --solution """>
+<title>$ baun --solution ""
+
+14:03:52 ERR Parameter Solution is required. Pass --solution, set SOLUTION or
+             add it to .baun/parameters.json.</title>
+<style>#tt-required{font-family:var(--__sl-font-mono);font-size:13px;--tt-green:var(--sl-color-green);--tt-red:var(--sl-color-red);--tt-yellow:var(--sl-color-orange)}:root[data-theme='light'] #tt-required{--tt-green:hsl(140,70%,28%);--tt-red:hsl(var(--sl-hue-red),85%,45%);--tt-yellow:hsl(35,95%,35%)}#tt-required .tt-window{fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}#tt-required .tt-bar{fill:var(--sl-color-gray-5)}#tt-required .tt-dot{fill:var(--sl-color-gray-4)}#tt-required text{fill:var(--sl-color-white);white-space:pre}#tt-required .tt-faint{fill:var(--sl-color-gray-3)}#tt-required .tt-accent{fill:#6b81ff}#tt-required .tt-green{fill:var(--tt-green)}#tt-required .tt-red{fill:var(--tt-red)}#tt-required .tt-yellow{fill:var(--tt-yellow)}</style>
+<rect class="tt-window" x="0.5" y="0.5" width="634" height="133" rx="8"/>
+<path class="tt-bar" d="M8.5,0.5 H626.5 A8,8 0 0 1 634.5,8.5 V30 H0.5 V8.5 A8,8 0 0 1 8.5,0.5 Z"/>
+<circle class="tt-dot" cx="18" cy="15" r="5"/>
+<circle class="tt-dot" cx="36" cy="15" r="5"/>
+<circle class="tt-dot" cx="54" cy="15" r="5"/>
+<text x="16" y="59" textLength="15.66" lengthAdjust="spacingAndGlyphs" class="tt-accent">$ </text><text x="31.66" y="59" textLength="140.94" lengthAdjust="spacingAndGlyphs">baun --solution ""</text>
+<text x="16" y="97" textLength="62.64" lengthAdjust="spacingAndGlyphs" class="tt-faint">14:03:52</text><text x="86.47" y="97" textLength="23.49" lengthAdjust="spacingAndGlyphs" class="tt-red">ERR</text><text x="109.96" y="97" textLength="508.95" lengthAdjust="spacingAndGlyphs"> Parameter Solution is required. Pass --solution, set SOLUTION or</text>
+<text x="117.79" y="116" textLength="250.56" lengthAdjust="spacingAndGlyphs">add it to .baun/parameters.json.</text>
+</svg>
