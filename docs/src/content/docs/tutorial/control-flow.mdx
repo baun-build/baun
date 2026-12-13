@@ -24,7 +24,7 @@ import Skip from '../../../assets/tutorial/skip.svg';
 
 The Push step uploads packages. It should only do that on a CI server, not on your computer. `OnlyWhen` takes a condition:
 
-```csharp title="build/Build.Release.cs"
+```csharp title="build/Build.cs"
 Step Push => _ => _
     .DependsOn(Pack)
     .OnlyWhen(() => IsCIBuild)
@@ -74,7 +74,7 @@ Step Publish => _ => _
 
 Normally, the first failing step stops the build. The Lint step checks the format of the code. A format problem shouldn't stop the tests, so Lint uses `ProceedAfterFailure`:
 
-```csharp title="build/Build.Checks.cs"
+```csharp title="build/Build.cs"
 Step Lint => _ => _
     .ProceedAfterFailure()
     .Executes(() =>

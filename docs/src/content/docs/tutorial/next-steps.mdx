@@ -9,6 +9,10 @@ You now know every part of baun. Your build compiles, tests, packs, zips and rel
 
 A project build is a normal console app. Open `build/_build.csproj` in your editor, set a breakpoint in a step, and start debugging. Pass the step as a program argument, such as `Pack --configuration Debug`. See [Debugging a Build](../../guides/project-or-single-file/#debugging-a-build).
 
+## Organize a Larger Build
+
+The build class is `partial`, so when it grows, you can spread it over several files, such as `Build.cs` and `Build.Release.cs`. Steps in one file can depend on steps in any other file. See [Organizing Larger Builds](../../guides/project-or-single-file/#organizing-larger-builds).
+
 ## Keep baun Up to Date
 
 The baun tool and the Baun package of your build have their own versions. To update both:

@@ -32,7 +32,7 @@ dotnet pack Greeter.slnx --configuration Release --output artifacts --no-build -
 
 Each method only offers the options its command accepts, so your editor shows you what's possible. For a command without its own method, use `DotNet.Command`, like the Lint step does:
 
-```csharp title="build/Build.Checks.cs"
+```csharp title="build/Build.cs"
 DotNet.Command(s => s.WithArguments("format", Solution, "--verify-no-changes"));
 ```
 
@@ -44,7 +44,7 @@ Methods that start with `With` are baun's own, such as `WithArguments` and `With
 
 The Greet step runs the Greeter app with `dotnet run`, and passes the names to it:
 
-```csharp title="build/Build.Parameters.cs"
+```csharp title="build/Build.cs"
 Step Greet => _ => _
     .DependsOn(Compile)
     .Executes(() =>
@@ -76,7 +76,7 @@ class GreetingLogger : ToolLogger
 
 `Git` runs git, and reads facts about the repository. The SetVersion step takes the version from the tag of the current commit:
 
-```csharp title="build/Build.Versioning.cs"
+```csharp title="build/Build.cs"
 if (Git.GetCurrentTag() is { } tag)
 {
     Version = tag.TrimStart('v');

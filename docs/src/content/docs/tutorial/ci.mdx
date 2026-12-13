@@ -54,7 +54,7 @@ To try a CI run on your computer, set `CI=true`, such as `CI=true baun Push`.
 
 When you push a tag, such as `v1.1.0`, the Release step creates a GitHub release. It takes the notes from the changelog and adds the zip file:
 
-```csharp title="build/Build.Release.cs"
+```csharp title="build/Build.cs"
 Step Release => _ => _
     .DependsOn(ChangelogSteps.Validate, Zip)
     .OnlyWhen(() => GitHubActions.Tag is not null)

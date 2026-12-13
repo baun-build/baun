@@ -536,7 +536,7 @@ if (shots.length > 0 || planWanted) {
 
 	if (planWanted) plan();
 
-	const configureFile = join(sample, 'build', 'Build.Configure.cs');
+	const configureFile = join(sample, 'build', 'Build.cs');
 	const configure = readFileSync(configureFile, 'utf8');
 	const cliFolder = mkdtempSync(join(tmpdir(), 'baun-tutorial-'));
 

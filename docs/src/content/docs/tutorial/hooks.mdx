@@ -9,22 +9,19 @@ import Lifecycle from '../../../assets/tutorial/lifecycle.svg';
 
 All steps of a run share one build object. So a step can store a value in a field, and the steps after it can read it. SetVersion finds the version, and Compile, Pack and Zip use it:
 
-```csharp title="build/Build.Versioning.cs"
-partial class Build
-{
-    string Version = "0.1.0";
+```csharp title="build/Build.cs"
+string Version = "0.1.0";
 
-    Step SetVersion => _ => _
-        .Executes(() =>
+Step SetVersion => _ => _
+    .Executes(() =>
+    {
+        if (Git.GetCurrentTag() is { } tag)
         {
-            if (Git.GetCurrentTag() is { } tag)
-            {
-                Version = tag.TrimStart('v');
-            }
+            Version = tag.TrimStart('v');
+        }
 
-            Log.Information("Version is {Version}", Version);
-        });
-}
+        Log.Information("Version is {Version}", Version);
+    });
 ```
 
 Compile depends on SetVersion. That's important: only then does `baun Compile` run SetVersion first.
@@ -41,9 +38,11 @@ Because baun reads all parameters and checks all requirements first, a typo or a
 
 To use a hook, implement its interface on the build class. The Greeter build gives a tip when the build fails:
 
-```csharp title="build/Build.Hooks.cs"
-partial class Build : IOnBuildFailed
+```csharp title="build/Build.cs"
+partial class Build : IConfigureBuild, IOnBuildFailed
 {
+    // ...
+
     public Task OnBuildFailedAsync()
     {
         Log.Information("Run the build again with --verbosity debug to see the output of every tool");

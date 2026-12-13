@@ -9,9 +9,11 @@ import CustomOutput from '../../../assets/tutorial/custom-output.svg';
 
 You can change how your build writes its output. Implement `IConfigureBuild` on the build class, and set what you want in `Configure`. The Greeter build hides Debug messages, so the output of tools only shows when you ask for it:
 
-```csharp title="build/Build.Configure.cs"
-partial class Build : IConfigureBuild
+```csharp title="build/Build.cs"
+partial class Build : IConfigureBuild, IOnBuildFailed
 {
+    // ...
+
     public void Configure(BaunConfiguration config) => config
         .Logging(logging => logging
             .MinimumLevel(LogLevel.Information));

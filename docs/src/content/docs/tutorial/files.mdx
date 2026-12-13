@@ -17,7 +17,7 @@ The `/` operator adds parts to a path:
 AbsolutePath ArtifactsDirectory => RootDirectory / "artifacts";
 ```
 
-```csharp title="build/Build.Files.cs"
+```csharp title="build/Build.cs"
 AbsolutePath PublishDirectory => ArtifactsDirectory / "publish";
 ```
 
@@ -52,7 +52,7 @@ An `AbsolutePath` has helpers for common work:
 
 The Zip step of the Greeter build publishes the app and zips it:
 
-```csharp title="build/Build.Files.cs"
+```csharp title="build/Build.cs"
 Step Zip => _ => _
     .DependsOn(Compile)
     .After(Clean)

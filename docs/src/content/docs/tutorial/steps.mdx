@@ -85,10 +85,6 @@ Step Ci => _ => _
 
 `baun Ci` runs Lint, Pack and Zip, and all the steps they need.
 
-## Split the Build into Files
-
-The class is `partial`, so you can spread it over many files. The Greeter build has one file for each topic, such as `Build.Parameters.cs` and `Build.Release.cs`. Steps in one file can depend on steps in any other file.
-
 ## See All Steps
 
 `baun --help` lists your steps and [parameters](../parameters/):

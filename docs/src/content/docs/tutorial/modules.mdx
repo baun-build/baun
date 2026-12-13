@@ -46,12 +46,12 @@ Add `[Uses<T>]` to the build class:
 ```csharp title="build/Build.cs"
 [Entry(nameof(Test))]
 [Uses<ChangelogSteps>]
-partial class Build
+partial class Build : IConfigureBuild, IOnBuildFailed
 ```
 
 Now the build has a property `ChangelogSteps`, and its steps can depend on the module's steps:
 
-```csharp title="build/Build.Release.cs"
+```csharp title="build/Build.cs"
 Step Release => _ => _
     .DependsOn(ChangelogSteps.Validate, Zip)
     // ...
