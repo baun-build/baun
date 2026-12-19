@@ -15,45 +15,58 @@ const rows = (html.match(/data-baun-feature/g) ?? []).length;
 			for (const other of features) other.classList.toggle('active', other === feature);
 		};
 
-		select(features[0]);
+		const texts = features.map((feature) => feature.querySelector<HTMLElement>('.baun-feature-text')!);
+
+		// The active feature is the one whose text is at the middle of the screen: the last one whose text starts above it.
+		// Measured on each scroll rather than with an IntersectionObserver, which misses texts a fast scroll jumps over.
+		let scrolling = false;
+		const update = () => {
+			if (scrolling) return;
+			const middle = window.innerHeight / 2;
+			let active = features[0];
+			texts.forEach((text, i) => {
+				if (text.getBoundingClientRect().top <= middle) active = features[i];
+			});
+			select(active);
+		};
+
+		let frame = 0;
+		const scheduleUpdate = () => {
+			if (frame) return;
+			frame = requestAnimationFrame(() => {
+				frame = 0;
+				update();
+			});
+		};
+
+		window.addEventListener('scroll', scheduleUpdate, { passive: true });
+		window.addEventListener('resize', scheduleUpdate);
+		update();
 		list.dataset.ready = '';
 
 		// While the page scrolls to a clicked feature, the features it passes don't become active
-		let scrolling = false;
 		let scrollTimeout: number | undefined;
 		const stopScrolling = () => {
+			if (!scrolling) return;
 			scrolling = false;
 			clearTimeout(scrollTimeout);
+			update();
 		};
 		window.addEventListener('scrollend', stopScrolling);
-
-		// A feature becomes active when its text crosses the middle of the screen
-		const observer = new IntersectionObserver(
-			(entries) => {
-				if (scrolling) return;
-				for (const entry of entries) {
-					if (entry.isIntersecting) select(entry.target.closest<HTMLElement>('[data-baun-feature]')!);
-				}
-			},
-			{ rootMargin: '-50% 0px -49% 0px' },
-		);
 
 		// On wide screens, clicking the text of a feature scrolls it to the middle of the screen
 		const wide = matchMedia('(min-width: 50rem)');
 		const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-		for (const feature of features) {
-			const text = feature.querySelector<HTMLElement>('.baun-feature-text')!;
-			observer.observe(text);
-
+		texts.forEach((text, i) => {
 			text.addEventListener('click', (event) => {
 				if (!wide.matches || (event.target as Element).closest('a')) return;
-				select(feature);
+				select(features[i]);
 				scrolling = true;
 				clearTimeout(scrollTimeout);
 				scrollTimeout = window.setTimeout(stopScrolling, 1500);
 				text.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 			});
-		}
+		});
 	}
 </script>
