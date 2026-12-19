@@ -5,10 +5,12 @@ namespace Baun.Tests;
 
 public class HookTests
 {
-    [Fact]
-    public async Task Runs_the_hooks_of_a_successful_build_in_order()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Runs_the_hooks_of_a_successful_build_in_order(string form)
     {
-        var build = new HookBuild();
+        var build = CreateBuild(form);
 
         var result = await RunAsync(build);
 
@@ -30,10 +32,12 @@ public class HookTests
         ], build.Calls);
     }
 
-    [Fact]
-    public async Task Runs_the_failure_hooks_when_a_step_fails()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Runs_the_failure_hooks_when_a_step_fails(string form)
     {
-        var build = new HookBuild { FailingStep = "First" };
+        var build = CreateBuild(form, failingStep: "First");
 
         var result = await RunAsync(build);
 
@@ -52,10 +56,12 @@ public class HookTests
         Assert.Contains("Build failed", result.Output);
     }
 
-    [Fact]
-    public async Task Runs_only_the_created_hook_for_help()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Runs_only_the_created_hook_for_help(string form)
     {
-        var build = new HookBuild();
+        var build = CreateBuild(form);
 
         var result = await RunAsync(build, "--help");
 
@@ -63,10 +69,12 @@ public class HookTests
         Assert.Equal(["BuildCreated"], build.Calls);
     }
 
-    [Fact]
-    public async Task Runs_only_the_created_hook_for_the_plan()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Runs_only_the_created_hook_for_the_plan(string form)
     {
-        var build = new HookBuild();
+        var build = CreateBuild(form);
         var folder = (AbsolutePath)Directory.CreateTempSubdirectory("baun-hook-tests-").FullName;
 
         try
@@ -83,10 +91,12 @@ public class HookTests
         }
     }
 
-    [Fact]
-    public async Task Runs_only_the_created_hook_when_the_build_cant_start()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Runs_only_the_created_hook_when_the_build_cant_start(string form)
     {
-        var build = new HookBuild();
+        var build = CreateBuild(form);
 
         var result = await RunAsync(build, "Unknown");
 
@@ -94,35 +104,41 @@ public class HookTests
         Assert.Equal(["BuildCreated"], build.Calls);
     }
 
-    [Fact]
-    public async Task Fails_without_running_steps_when_the_created_hook_throws()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Fails_without_running_steps_when_the_created_hook_throws(string form)
     {
-        var build = new HookBuild { FailingHook = "BuildCreated" };
+        var build = CreateBuild(form, failingHook: "BuildCreated");
 
         var result = await RunAsync(build);
 
         Assert.Equal(1, result.ExitCode);
         Assert.Equal(["BuildCreated"], build.Calls);
-        Assert.Contains("Hook OnBuildCreatedAsync failed", result.Output);
+        Assert.Contains($"Hook OnBuildCreated{Suffix(form)} failed", result.Output);
     }
 
-    [Fact]
-    public async Task Fails_without_running_steps_when_the_initialized_hook_throws()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Fails_without_running_steps_when_the_initialized_hook_throws(string form)
     {
-        var build = new HookBuild { FailingHook = "BuildInitialized" };
+        var build = CreateBuild(form, failingHook: "BuildInitialized");
 
         var result = await RunAsync(build);
 
         Assert.Equal(1, result.ExitCode);
         Assert.Equal(["BuildCreated", "BuildInitialized", "BuildFailed", "BuildCompleted"], build.Calls);
-        Assert.Contains("Hook OnBuildInitializedAsync failed", result.Output);
+        Assert.Contains($"Hook OnBuildInitialized{Suffix(form)} failed", result.Output);
         Assert.Matches(@"First\s+Not run", result.Output);
     }
 
-    [Fact]
-    public async Task Fails_the_step_when_the_started_hook_throws()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Fails_the_step_when_the_started_hook_throws(string form)
     {
-        var build = new HookBuild { FailingHook = "StepStarted" };
+        var build = CreateBuild(form, failingHook: "StepStarted");
 
         var result = await RunAsync(build);
 
@@ -140,10 +156,12 @@ public class HookTests
         Assert.Matches(@"First\s+Failed", result.Output);
     }
 
-    [Fact]
-    public async Task Fails_the_step_when_the_succeeded_hook_throws()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Fails_the_step_when_the_succeeded_hook_throws(string form)
     {
-        var build = new HookBuild { FailingHook = "StepSucceeded" };
+        var build = CreateBuild(form, failingHook: "StepSucceeded");
 
         var result = await RunAsync(build);
 
@@ -152,41 +170,48 @@ public class HookTests
         Assert.Matches(@"First\s+Failed", result.Output);
     }
 
-    [Fact]
-    public async Task Fails_the_build_when_the_succeeded_hook_throws()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Fails_the_build_when_the_succeeded_hook_throws(string form)
     {
-        var build = new HookBuild { FailingHook = "BuildSucceeded" };
+        var build = CreateBuild(form, failingHook: "BuildSucceeded");
 
         var result = await RunAsync(build);
 
         Assert.Equal(1, result.ExitCode);
         Assert.Equal(["BuildSucceeded", "BuildCompleted"], build.Calls[^2..]);
         Assert.DoesNotContain("BuildFailed", build.Calls);
-        Assert.Contains("Hook OnBuildSucceededAsync failed", result.Output);
+        Assert.Contains($"Hook OnBuildSucceeded{Suffix(form)} failed", result.Output);
         Assert.Contains("Build failed", result.Output);
     }
 
-    [Fact]
-    public async Task Fails_the_build_when_the_completed_hook_throws()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Fails_the_build_when_the_completed_hook_throws(string form)
     {
-        var build = new HookBuild { FailingHook = "BuildCompleted" };
+        var build = CreateBuild(form, failingHook: "BuildCompleted");
 
         var result = await RunAsync(build);
 
         Assert.Equal(1, result.ExitCode);
-        Assert.Contains("Hook OnBuildCompletedAsync failed", result.Output);
+        Assert.Contains($"Hook OnBuildCompleted{Suffix(form)} failed", result.Output);
         Assert.Contains("Build failed", result.Output);
     }
 
-    [Fact]
-    public async Task Skips_the_remaining_steps_when_the_step_completed_hook_throws()
+    [Theory]
+    [InlineData("Sync")]
+    [InlineData("Async")]
+    public async Task Skips_the_remaining_steps_when_the_step_completed_hook_throws(string form)
     {
-        var build = new HookBuild { FailingHook = "StepCompleted" };
+        var build = CreateBuild(form, failingHook: "StepCompleted");
 
         var result = await RunAsync(build);
 
         Assert.Equal(1, result.ExitCode);
         Assert.DoesNotContain("Execute Last", build.Calls);
+        Assert.Contains($"Hook OnStepCompleted{Suffix(form)} failed", result.Output);
         Assert.Matches(@"First\s+Succeeded", result.Output);
         Assert.Matches(@"Last\s+Not run", result.Output);
     }
@@ -200,77 +225,6 @@ public class HookTests
 
         Assert.Equal(1, result.ExitCode);
         Assert.True(build.Failed);
-    }
-
-    [Fact]
-    public async Task Runs_the_sync_hooks_of_a_successful_build_in_order()
-    {
-        var build = new SyncHookBuild();
-
-        var result = await RunAsync(build);
-
-        Assert.Equal(0, result.ExitCode);
-        Assert.Equal(
-        [
-            "BuildCreated",
-            "BuildInitialized",
-            "StepStarted First",
-            "Execute First",
-            "StepSucceeded First",
-            "StepCompleted First",
-            "StepStarted Last",
-            "Execute Last",
-            "StepSucceeded Last",
-            "StepCompleted Last",
-            "BuildSucceeded",
-            "BuildCompleted"
-        ], build.Calls);
-    }
-
-    [Fact]
-    public async Task Runs_the_sync_failure_hooks_when_a_step_fails()
-    {
-        var build = new SyncHookBuild { FailingStep = "First" };
-
-        var result = await RunAsync(build);
-
-        Assert.Equal(1, result.ExitCode);
-        Assert.Equal(
-        [
-            "BuildCreated",
-            "BuildInitialized",
-            "StepStarted First",
-            "Execute First",
-            "StepFailed First Boom",
-            "StepCompleted First",
-            "BuildFailed",
-            "BuildCompleted"
-        ], build.Calls);
-    }
-
-    [Fact]
-    public async Task Fails_the_step_when_a_sync_started_hook_throws()
-    {
-        var build = new SyncHookBuild { FailingHook = "StepStarted" };
-
-        var result = await RunAsync(build);
-
-        Assert.Equal(1, result.ExitCode);
-        Assert.Contains("StepFailed First Hook StepStarted", build.Calls);
-        Assert.DoesNotContain("Execute First", build.Calls);
-        Assert.Matches(@"First\s+Failed", result.Output);
-    }
-
-    [Fact]
-    public async Task Names_the_sync_hook_that_throws()
-    {
-        var build = new SyncHookBuild { FailingHook = "BuildCompleted" };
-
-        var result = await RunAsync(build);
-
-        Assert.Equal(1, result.ExitCode);
-        Assert.Contains("Hook OnBuildCompleted failed", result.Output);
-        Assert.Contains("Build failed", result.Output);
     }
 
     [Fact]
@@ -295,6 +249,18 @@ public class HookTests
         Assert.Equal(["Build Compile", "Module Compile"], build.Calls);
     }
 
+    /// <summary>
+    /// Creates a build that implements every hook in the sync or the async form.
+    /// </summary>
+    private static IHookRecorder CreateBuild(string form, string? failingStep = null, string? failingHook = null) => form switch
+    {
+        "Sync" => new SyncHookBuild { FailingStep = failingStep, FailingHook = failingHook },
+        "Async" => new HookBuild { FailingStep = failingStep, FailingHook = failingHook },
+        _ => throw new ArgumentOutOfRangeException(nameof(form), form, null)
+    };
+
+    private static string Suffix(string form) => form == "Async" ? "Async" : string.Empty;
+
     private static async Task<(int ExitCode, string Output)> RunAsync(IBaunBuild build, params string[] arguments)
     {
         var console = new TestConsole().Width(250);
@@ -305,8 +271,14 @@ public class HookTests
     }
 }
 
+internal interface IHookRecorder : IBaunBuild
+{
+    List<string> Calls { get; }
+}
+
 [Entry(nameof(Last))]
 internal sealed partial class HookBuild :
+    IHookRecorder,
     IOnBuildCreatedAsync,
     IOnBuildInitializedAsync,
     IOnStepStartedAsync,
@@ -398,6 +370,7 @@ internal sealed partial class BuildFailedHookBuild : IOnBuildFailed
 
 [Entry(nameof(Last))]
 internal sealed partial class SyncHookBuild :
+    IHookRecorder,
     IOnBuildCreated,
     IOnBuildInitialized,
     IOnStepStarted,
