@@ -9,7 +9,7 @@ name: Release
 # After a stable release (not a -preview.N tag), the docs job deploys the docs site from the tag with the Docs workflow.
 #
 # The trusted publishing policy on nuget.org must match this workflow:
-#   Repository Owner: sandrofigo
+#   Repository Owner: baun-build
 #   Repository:       baun
 #   Workflow File:    release.yml
 #   Environment:      release

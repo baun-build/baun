@@ -256,7 +256,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `ChangelogRelease.Link` returns the link of a release at the end of the changelog, such as `[1.2.3]: https://github.com/sandrofigo/baun/compare/v1.2.2...v1.2.3`, or `null` if it has none.
+- `ChangelogRelease.Link` returns the link of a release at the end of the changelog, such as `[1.2.3]: https://github.com/baun-build/baun/compare/v1.2.2...v1.2.3`, or `null` if it has none.
 - `AbsolutePath` holds an absolute path of a file or directory. The `/` operator combines it with a relative path, as in `RootDirectory / "artifacts"`, and it converts to a `string` implicitly.
 - `[Parameter]` fields and properties can be `AbsolutePath`. A relative value is relative to `RootDirectory`. An empty value is `null`.
 - `AbsolutePath` has file system helpers: `Exists`, `FileExists`, `DirectoryExists`, `CreateDirectory`, `CreateOrCleanDirectory`, `Delete`, `CopyTo` and `MoveTo` for files and directories, and `GlobFiles` and `GlobDirectories` with `*`, `**` and `!` exclusion patterns.
@@ -332,22 +332,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Single-file (`Build.cs`) and project (`build/Build.csproj`) builds, with Spectre.Console output.
 - `baun` tool (`Baun.Cli`) that runs builds and creates or updates them with `baun init`, including bootstrap scripts that install the .NET SDK locally when it's missing.
 
-[Unreleased]: https://github.com/sandrofigo/baun/compare/v0.15.0...HEAD
-[0.15.0]: https://github.com/sandrofigo/baun/compare/v0.14.0...v0.15.0
-[0.14.0]: https://github.com/sandrofigo/baun/compare/v0.13.0...v0.14.0
-[0.13.0]: https://github.com/sandrofigo/baun/compare/v0.12.2...v0.13.0
-[0.12.2]: https://github.com/sandrofigo/baun/compare/v0.12.1...v0.12.2
-[0.12.1]: https://github.com/sandrofigo/baun/compare/v0.12.0...v0.12.1
-[0.12.0]: https://github.com/sandrofigo/baun/compare/v0.11.0...v0.12.0
-[0.11.0]: https://github.com/sandrofigo/baun/compare/v0.10.0...v0.11.0
-[0.10.0]: https://github.com/sandrofigo/baun/compare/v0.9.1...v0.10.0
-[0.9.1]: https://github.com/sandrofigo/baun/compare/v0.9.0...v0.9.1
-[0.9.0]: https://github.com/sandrofigo/baun/compare/v0.8.0...v0.9.0
-[0.8.0]: https://github.com/sandrofigo/baun/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/sandrofigo/baun/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/sandrofigo/baun/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/sandrofigo/baun/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/sandrofigo/baun/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/sandrofigo/baun/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/sandrofigo/baun/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/sandrofigo/baun/releases/tag/v0.1.0
+[Unreleased]: https://github.com/baun-build/baun/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/baun-build/baun/compare/v0.14.0...v0.15.0
+[0.14.0]: https://github.com/baun-build/baun/compare/v0.13.0...v0.14.0
+[0.13.0]: https://github.com/baun-build/baun/compare/v0.12.2...v0.13.0
+[0.12.2]: https://github.com/baun-build/baun/compare/v0.12.1...v0.12.2
+[0.12.1]: https://github.com/baun-build/baun/compare/v0.12.0...v0.12.1
+[0.12.0]: https://github.com/baun-build/baun/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/baun-build/baun/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/baun-build/baun/compare/v0.9.1...v0.10.0
+[0.9.1]: https://github.com/baun-build/baun/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/baun-build/baun/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/baun-build/baun/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/baun-build/baun/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/baun-build/baun/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/baun-build/baun/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/baun-build/baun/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/baun-build/baun/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/baun-build/baun/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/baun-build/baun/releases/tag/v0.1.0

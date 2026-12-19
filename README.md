@@ -1,4 +1,4 @@
-# ![baun](https://raw.githubusercontent.com/sandrofigo/baun/main/docs/src/assets/baun_logotype_cropped.png)
+# ![baun](https://raw.githubusercontent.com/baun-build/baun/main/docs/src/assets/baun_logotype_cropped.png)
 
 [![NuGet](https://img.shields.io/nuget/v/Baun.svg)](https://www.nuget.org/packages/Baun) [![NuGet downloads](https://img.shields.io/nuget/dt/Baun.svg)](https://www.nuget.org/packages/Baun)
 
@@ -82,8 +82,8 @@ AI agents can read the docs as Markdown, starting at [baun.dev/llms.txt](https:/
 
 If you'd like to help more people discover baun, consider giving it a ⭐. Pull requests for bug fixes or practical additions are welcome too.
 
-See [Development](https://baun.dev/contributing/development/) for how to build and test baun, and [`CHANGELOG.md`](https://github.com/sandrofigo/baun/blob/main/CHANGELOG.md) for the changes in each version.
+See [Development](https://baun.dev/contributing/development/) for how to build and test baun, and [`CHANGELOG.md`](https://github.com/baun-build/baun/blob/main/CHANGELOG.md) for the changes in each version.
 
 ## License
 
-baun is licensed under the [MIT License](https://github.com/sandrofigo/baun/blob/main/LICENSE).
+baun is licensed under the [MIT License](https://github.com/baun-build/baun/blob/main/LICENSE).

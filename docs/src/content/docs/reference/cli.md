@@ -69,7 +69,7 @@ The baun CLI and the Baun package your build references are versioned separately
 
 4. Run `baun --version` to check which version the build now uses, review the changes with `git diff`, and commit them.
 
-Check the [changelog](https://github.com/sandrofigo/baun/blob/main/CHANGELOG.md) for changes that affect your build before you update.
+Check the [changelog](https://github.com/baun-build/baun/blob/main/CHANGELOG.md) for changes that affect your build before you update.
 
 ### What Init Updates
 

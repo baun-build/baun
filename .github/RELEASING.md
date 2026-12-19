@@ -6,7 +6,7 @@ Pushing a version tag starts the [`Release`](workflows/release.yml) workflow. It
 
 Already in place. Check these if publishing fails or when setting up a fork.
 
-- **nuget.org trusted publishing policy:** owner `sandrofigo`, repository `baun`, workflow `release.yml`, environment `release`.
+- **nuget.org trusted publishing policy:** owner `baun-build`, repository `baun`, workflow `release.yml`, environment `release`.
 - **Repository secret `NUGET_USER`:** the nuget.org profile name (not email) of the policy owner.
 - **Environment `release`:** a deployment **tag** rule for `v*` (branch rules don't match). Optionally add required reviewers.
 
@@ -18,8 +18,8 @@ Already in place. Check these if publishing fails or when setting up a fork.
    - Update the links at the bottom:
 
      ```markdown
-     [Unreleased]: https://github.com/sandrofigo/baun/compare/v1.2.3...HEAD
-     [1.2.3]: https://github.com/sandrofigo/baun/compare/v1.2.2...v1.2.3
+     [Unreleased]: https://github.com/baun-build/baun/compare/v1.2.3...HEAD
+     [1.2.3]: https://github.com/baun-build/baun/compare/v1.2.2...v1.2.3
      ```
 
    - Run `baun FormatChangelog`, then `baun ValidateChangelog`.

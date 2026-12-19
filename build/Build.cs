@@ -35,7 +35,7 @@ partial class Build
             Assert.True(date == today, $"The section [{version}] in {Changelog.DefaultFileName} is dated {date:yyyy-MM-dd}, but the release is made today ({today:yyyy-MM-dd}, UTC). Update the date and tag again.");
             Assert.False(release.IsYanked, $"The section [{version}] in {Changelog.DefaultFileName} is marked as [YANKED].");
             Assert.True(changelog.LatestRelease?.Version == version, $"The section [{version}] isn't the latest release in {Changelog.DefaultFileName}. It must come right after [Unreleased].");
-            Assert.NotNull(release.Link, $"{Changelog.DefaultFileName} has no comparison link for [{version}]. Add one at the end of the file, for example: [{version}]: https://github.com/sandrofigo/baun/compare/vPREVIOUS...v{version}");
+            Assert.NotNull(release.Link, $"{Changelog.DefaultFileName} has no comparison link for [{version}]. Add one at the end of the file, for example: [{version}]: https://github.com/baun-build/baun/compare/vPREVIOUS...v{version}");
             Assert.NotEmpty(release.Notes, $"The section [{version}] in {Changelog.DefaultFileName} has no entries.");
 
             Log.Information("{File} is valid and has a section for {Version}, dated today", Changelog.DefaultFileName, version);

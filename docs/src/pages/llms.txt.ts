@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
 
 A build is a regular C# program: a \`partial class\` whose steps are properties of type \`Step\`, built with the \`=> _ => _\` builder syntax, and baun runs them in dependency order. Builds reference the [Baun](https://www.nuget.org/packages/Baun) NuGet package and run with the \`baun\` CLI (\`dotnet tool install --global Baun.Cli\`). baun is in early development, so APIs may change.
 
-Every page below is Markdown. [All docs in one file](${site}/llms-full.txt). Source code: https://github.com/sandrofigo/baun
+Every page below is Markdown. [All docs in one file](${site}/llms-full.txt). Source code: https://github.com/baun-build/baun
 
 ${sections.join('\n\n')}
 `;
