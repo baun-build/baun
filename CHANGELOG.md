@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-19
+
 ### Added
 
 - An icon for the Baun and Baun.Cli packages.
@@ -351,7 +353,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Single-file (`Build.cs`) and project (`build/Build.csproj`) builds, with Spectre.Console output.
 - `baun` tool (`Baun.Cli`) that runs builds and creates or updates them with `baun init`, including bootstrap scripts that install the .NET SDK locally when it's missing.
 
-[Unreleased]: https://github.com/baun-build/baun/compare/v0.15.1...HEAD
+[Unreleased]: https://github.com/baun-build/baun/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/baun-build/baun/compare/v0.15.1...v0.16.0
 [0.15.1]: https://github.com/baun-build/baun/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/baun-build/baun/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/baun-build/baun/compare/v0.13.0...v0.14.0

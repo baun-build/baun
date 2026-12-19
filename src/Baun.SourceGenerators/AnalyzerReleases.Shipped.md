@@ -71,3 +71,11 @@ BAUN022 | Baun | Error | StepGenerator
 Rule ID | Category | Severity | Notes
 --------|----------|----------|-------
 BAUN023 | Baun | Warning | UnusedParameterAnalyzer
+
+## Release 0.16.0
+
+### New Rules
+
+Rule ID | Category | Severity | Notes
+--------|----------|----------|-------
+BAUN024 | Baun | Warning | HookInterfaceAnalyzer
