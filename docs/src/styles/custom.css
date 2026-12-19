@@ -267,6 +267,10 @@ html {
 	text-align: center;
 }
 
+.sl-markdown-content .baun-highlights + .baun-section {
+	margin-top: 8rem;
+}
+
 .sl-markdown-content .baun-section > * {
 	margin: 0;
 }
@@ -361,6 +365,15 @@ html {
 		color: var(--sl-color-gray-3);
 	}
 
+	.baun-features[data-ready] .baun-feature:not(.active) .baun-feature-text {
+		cursor: pointer;
+	}
+
+	.baun-feature:not(.active) .baun-feature-text:hover,
+	.sl-markdown-content .baun-feature:not(.active) .baun-feature-text:hover h3 {
+		color: var(--sl-color-gray-2);
+	}
+
 	.baun-feature.active .baun-feature-text::before {
 		background: linear-gradient(180deg, var(--baun-gradient-start), var(--baun-gradient-end));
 	}
@@ -374,15 +387,19 @@ html {
 		margin: 0;
 		opacity: 0;
 		visibility: hidden;
+		/* The code of the feature that is no longer active fades out faster than the new one fades in */
 		transition:
-			opacity 0.3s ease,
-			visibility 0.3s;
+			opacity 0.12s ease,
+			visibility 0.12s;
 	}
 
 	.baun-feature.active .baun-feature-code,
 	.baun-features:not([data-ready]) .baun-feature:first-child .baun-feature-code {
 		opacity: 1;
 		visibility: visible;
+		transition:
+			opacity 0.3s ease,
+			visibility 0.3s;
 	}
 }
 
@@ -390,7 +407,8 @@ html {
 	.baun-feature-text,
 	.baun-feature-text::before,
 	.sl-markdown-content .baun-feature-text h3,
-	.baun-feature-code.baun-code-card {
+	.baun-feature-code.baun-code-card,
+	.baun-feature.active .baun-feature-code {
 		transition: none;
 	}
 }
