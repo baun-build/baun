@@ -47,13 +47,13 @@ logging.StepHeader(header => header.Out.WriteLine($"[{header.Number}/{header.Cou
 ## Log Lines, Summary and Result Line
 
 - `OutputTemplate` sets the form of each log line, such as `"[{Level:u3}] {Message}"`.
-- `Summary` sets what writes the table of steps at the end. `_ => { }` leaves it out.
+- `Summary` sets what writes the table of steps at the end. `DisableSummary()` leaves it out.
 - `ResultLine` sets what writes the last line.
 
 ```csharp
 logging
     .OutputTemplate("[{Level:u3}] {Message}")
-    .Summary(_ => { })
+    .DisableSummary()
     .ResultLine(result => result.Out.WriteLine(result.Succeeded ? "OK" : "FAILED"))
 ```
 

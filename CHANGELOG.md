@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - An icon for the Baun and Baun.Cli packages.
+- `DisableStepHeader`, `DisableSummary` and `DisableResultLine` on `LoggingConfiguration` leave out the step headings, the summary and the result line.
 
 ## [0.15.1] - 2026-12-19
 

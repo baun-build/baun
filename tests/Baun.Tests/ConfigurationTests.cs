@@ -273,10 +273,10 @@ public class ConfigurationTests
     }
 
     [Fact]
-    public async Task Leaves_out_step_headings_that_write_nothing()
+    public async Task Leaves_out_step_headings_when_disabled()
     {
         var build = new ConfiguredBuild(configuration => configuration
-            .Logging(logging => logging.StepHeader(_ => { })));
+            .Logging(logging => logging.DisableStepHeader()));
 
         var result = await RunAsync(build, "Levels");
 
@@ -390,15 +390,28 @@ public class ConfigurationTests
     }
 
     [Fact]
-    public async Task Leaves_out_the_summary_and_result_line_that_write_nothing()
+    public async Task Leaves_out_the_summary_when_disabled()
     {
         var build = new ConfiguredBuild(configuration => configuration
-            .Logging(logging => logging.Summary(_ => { }).ResultLine(_ => { })));
+            .Logging(logging => logging.DisableSummary()));
 
         var result = await RunAsync(build, "First");
 
         Assert.Equal(0, result.ExitCode);
         Assert.DoesNotContain("Duration", result.Output);
+        Assert.Contains("Build succeeded", result.Output);
+    }
+
+    [Fact]
+    public async Task Leaves_out_the_result_line_when_disabled()
+    {
+        var build = new ConfiguredBuild(configuration => configuration
+            .Logging(logging => logging.DisableResultLine()));
+
+        var result = await RunAsync(build, "First");
+
+        Assert.Equal(0, result.ExitCode);
+        Assert.Contains("Duration", result.Output);
         Assert.DoesNotContain("Build succeeded", result.Output);
     }
 
