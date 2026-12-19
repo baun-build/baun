@@ -43,15 +43,14 @@ partial class Build : IConfigureBuild, IOnBuildFailed
 {
     // ...
 
-    public Task OnBuildFailedAsync()
+    public void OnBuildFailed()
     {
         Log.Information("Run the build again with --verbosity debug to see the output of every tool");
-        return Task.CompletedTask;
     }
 }
 ```
 
-You saw this message in [Logging](../logging/). Other hooks are `IOnStepStarted`, `IOnStepFailed`, `IOnBuildSucceeded` and more. [Hooks](../../guides/hooks/) lists them all.
+You saw this message in [Logging](../logging/). Other hooks are `IOnStepStarted`, `IOnStepFailed`, `IOnBuildSucceeded` and more, and each has an async form such as `IOnBuildFailedAsync`. [Hooks](../../guides/hooks/) lists them all.
 
 ## Cancel a Build
 

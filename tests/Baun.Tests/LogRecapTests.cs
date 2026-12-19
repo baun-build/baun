@@ -139,9 +139,8 @@ internal sealed partial class RecapHookBuild : IOnBuildFailed
     public Step Failing => _ => _
         .Executes(() => throw new InvalidOperationException("Boom"));
 
-    public Task OnBuildFailedAsync()
+    public void OnBuildFailed()
     {
         Log.Warning("Cleaning up after the failure");
-        return Task.CompletedTask;
     }
 }

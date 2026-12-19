@@ -19,14 +19,23 @@ The public types of the [Baun](https://www.nuget.org/packages/Baun) package by n
 - [`EnvironmentVariables`](baun/environmentvariables/): Reads environment variables.
 - [`IConfigureBuild`](baun/iconfigurebuild/): Configures a build, such as its logging and hooks.
 - [`IOnBuildCompleted`](baun/ionbuildcompleted/): Runs code when a build completes.
+- [`IOnBuildCompletedAsync`](baun/ionbuildcompletedasync/): Runs async code when a build completes.
 - [`IOnBuildCreated`](baun/ionbuildcreated/): Runs code when a build is created.
+- [`IOnBuildCreatedAsync`](baun/ionbuildcreatedasync/): Runs async code when a build is created.
 - [`IOnBuildFailed`](baun/ionbuildfailed/): Runs code when a build fails.
+- [`IOnBuildFailedAsync`](baun/ionbuildfailedasync/): Runs async code when a build fails.
 - [`IOnBuildInitialized`](baun/ionbuildinitialized/): Runs code when a build is initialized.
+- [`IOnBuildInitializedAsync`](baun/ionbuildinitializedasync/): Runs async code when a build is initialized.
 - [`IOnBuildSucceeded`](baun/ionbuildsucceeded/): Runs code when a build succeeds.
+- [`IOnBuildSucceededAsync`](baun/ionbuildsucceededasync/): Runs async code when a build succeeds.
 - [`IOnStepCompleted`](baun/ionstepcompleted/): Runs code when a step completes.
+- [`IOnStepCompletedAsync`](baun/ionstepcompletedasync/): Runs async code when a step completes.
 - [`IOnStepFailed`](baun/ionstepfailed/): Runs code when a step fails.
+- [`IOnStepFailedAsync`](baun/ionstepfailedasync/): Runs async code when a step fails.
 - [`IOnStepStarted`](baun/ionstepstarted/): Runs code when a step starts.
+- [`IOnStepStartedAsync`](baun/ionstepstartedasync/): Runs async code when a step starts.
 - [`IOnStepSucceeded`](baun/ionstepsucceeded/): Runs code when a step succeeds.
+- [`IOnStepSucceededAsync`](baun/ionstepsucceededasync/): Runs async code when a step succeeds.
 - [`LinkAttribute`](baun/linkattribute/): Passes the value of a parameter to parameters of the modules its class uses.
 - [`ModuleAttribute`](baun/moduleattribute/): Marks a class as a module: a set of steps and parameters that builds plug in with UsesAttribute\<TModule>.
 - [`ParameterAttribute`](baun/parameterattribute/): Marks a field or property of the build class as a parameter, which baun sets before it runs any step.

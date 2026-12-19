@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - An icon for the Baun and Baun.Cli packages.
 - `DisableStepHeader`, `DisableSummary` and `DisableResultLine` on `LoggingConfiguration` leave out the step headings, the summary and the result line.
+- Async hook interfaces, such as `IOnStepSucceededAsync`, next to the sync ones.
+- A warning (`BAUN024`) for a class that implements both the sync and the async interface of a hook, which runs both.
+
+### Changed
+
+- The hook interfaces, such as `IOnStepSucceeded`, are now sync, so a sync hook no longer returns `Task.CompletedTask`. For an async hook, implement the interface with `Async` at the end, such as `IOnStepSucceededAsync`.
 
 ## [0.15.1] - 2026-12-19
 

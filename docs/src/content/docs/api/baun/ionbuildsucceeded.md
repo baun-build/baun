@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnBuildSucceeded
 ```
 
-Runs code when a build succeeds. Implement it on the build class.
+Runs code when a build succeeds. Implement it on the build class, or [`IOnBuildSucceededAsync`](../../baun/ionbuildsucceededasync/) for async code.
 
 ## Methods
 
-### OnBuildSucceededAsync
+### OnBuildSucceeded
 
 ```csharp
-Task OnBuildSucceededAsync()
+void OnBuildSucceeded()
 ```
 
 Runs after the last step when every step succeeded, before the summary.

@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnBuildInitialized
 ```
 
-Runs code when a build is initialized. Implement it on the build class.
+Runs code when a build is initialized. Implement it on the build class, or [`IOnBuildInitializedAsync`](../../baun/ionbuildinitializedasync/) for async code.
 
 ## Methods
 
-### OnBuildInitializedAsync
+### OnBuildInitialized
 
 ```csharp
-Task OnBuildInitializedAsync()
+void OnBuildInitialized()
 ```
 
 Runs after baun sets the parameters and checks the requirements of the steps, right before the first step. It doesn't run for `--help`, `--plan` or a build that can't start, such as one with a missing parameter.

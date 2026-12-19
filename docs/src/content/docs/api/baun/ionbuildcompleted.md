@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnBuildCompleted
 ```
 
-Runs code when a build completes. Implement it on the build class.
+Runs code when a build completes. Implement it on the build class, or [`IOnBuildCompletedAsync`](../../baun/ionbuildcompletedasync/) for async code.
 
 ## Methods
 
-### OnBuildCompletedAsync
+### OnBuildCompleted
 
 ```csharp
-Task OnBuildCompletedAsync()
+void OnBuildCompleted()
 ```
 
 Runs after [`IOnBuildSucceeded`](../../baun/ionbuildsucceeded/) or [`IOnBuildFailed`](../../baun/ionbuildfailed/), before the summary. Like them, it only runs when the build got as far as [`IOnBuildInitialized`](../../baun/ionbuildinitialized/).
