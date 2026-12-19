@@ -8,7 +8,7 @@
     <Version>0.0.0-dev</Version>
     <Authors>Sandro Figo</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/baun-build/baun</PackageProjectUrl>
+    <PackageProjectUrl>https://baun.dev</PackageProjectUrl>
     <RepositoryUrl>https://github.com/baun-build/baun</RepositoryUrl>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
