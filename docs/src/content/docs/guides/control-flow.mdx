@@ -104,6 +104,21 @@ Step UploadLogs => _ => _
 
 <AlwaysRuns class="flow-diagram" />
 
+`StepResults` lists the steps that already ended, with their status and, for a failed step, its exception. It's also available as `BaunBuild.StepResults`, such as in a [hook](../../guides/hooks/):
+
+```csharp
+Step Report => _ => _
+    .After(Test)
+    .AlwaysRuns()
+    .Executes(() =>
+    {
+        foreach (var step in StepResults.Where(step => step.Status == StepStatus.Failed))
+        {
+            Log.Warning("{Step} failed: {Message}", step.Name, step.Exception!.Message);
+        }
+    });
+```
+
 Use [hooks](../../guides/hooks/) to react to a failure without a step, such as `IOnBuildFailed`.
 
 ## Skipping Steps

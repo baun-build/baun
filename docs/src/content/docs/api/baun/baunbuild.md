@@ -31,6 +31,16 @@ Gets the root directory of the repository: the nearest folder, from the current 
 
 It's found once, the first time it's used, so changing the current directory later doesn't change it. Build classes also get a `RootDirectory` property from the baun source generator that returns this value.
 
+### StepResults
+
+```csharp
+public static IReadOnlyList<StepResult> StepResults { get; }
+```
+
+Gets the results of the steps of the current run that already ended, in the order they ran, such as to report the failed steps in a step that always runs. A group, which has no work of its own, is only listed when it failed. Outside a run, the list is empty.
+
+Build classes and modules also get a `StepResults` property from the baun source generator that returns this value.
+
 ### TempDirectory
 
 ```csharp

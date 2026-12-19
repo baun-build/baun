@@ -700,6 +700,38 @@ public partial class StepGeneratorTests
     }
 
     [Fact]
+    public void Adds_a_step_results_property_to_the_build_class()
+    {
+        var (diagnostics, sources) = RunGenerator("""
+            partial class Build
+            {
+                Step Compile => _ => _.Executes(() => System.Console.WriteLine(StepResults.Count));
+            }
+            """);
+
+        Assert.Empty(diagnostics);
+        Assert.Contains(
+            "private static global::System.Collections.Generic.IReadOnlyList<global::Baun.Logging.StepResult> StepResults => global::Baun.BaunBuild.StepResults;",
+            Assert.Single(sources));
+    }
+
+    [Fact]
+    public void Adds_no_step_results_property_when_the_build_class_has_one()
+    {
+        var (diagnostics, sources) = RunGenerator("""
+            partial class Build
+            {
+                int StepResults => 0;
+
+                Step Compile => _ => _;
+            }
+            """);
+
+        Assert.Empty(diagnostics);
+        Assert.DoesNotContain(" StepResults =>", Assert.Single(sources));
+    }
+
+    [Fact]
     public void The_local_and_ci_build_properties_return_whether_the_build_runs_on_a_ci_provider()
     {
         Assert.Equal(Baun.CI.CIProvider.IsRunning, SplitBuild.CI);

@@ -219,8 +219,10 @@ public sealed class StepGenerator : IIncrementalGenerator
 
     private const string IsCIBuildName = "IsCIBuild";
 
+    private const string StepResultsName = "StepResults";
+
     /// <summary>The members baun can add to a build class, which a module property can't be named after.</summary>
-    private static readonly string[] GeneratedMemberNames = new[] { RootDirectoryName, TempDirectoryName, IsLocalBuildName, IsCIBuildName };
+    private static readonly string[] GeneratedMemberNames = new[] { RootDirectoryName, TempDirectoryName, IsLocalBuildName, IsCIBuildName, StepResultsName };
 
     /// <summary>The prefix of the field that holds a module a class uses.</summary>
     private const string ModuleFieldPrefix = "__baun";
@@ -585,6 +587,7 @@ public sealed class StepGenerator : IIncrementalGenerator
             HasTempDirectory: !type.GetMembers(TempDirectoryName).IsEmpty,
             HasIsLocalBuild: !type.GetMembers(IsLocalBuildName).IsEmpty,
             HasIsCIBuild: !type.GetMembers(IsCIBuildName).IsEmpty,
+            HasStepResults: !type.GetMembers(StepResultsName).IsEmpty,
             Uses: useInfos.ToImmutableArray(),
             Entry: entry,
             Links: links,
@@ -1308,6 +1311,16 @@ public sealed class StepGenerator : IIncrementalGenerator
             source.AppendLine();
         }
 
+        if (!type.HasStepResults)
+        {
+            source.AppendLine("    /// <summary>");
+            source.AppendLine("    /// Gets the results of the steps of the current run that already ended, in the order they ran.");
+            source.AppendLine("    /// </summary>");
+            source.AppendLine(
+                $"    private static global::System.Collections.Generic.IReadOnlyList<global::Baun.Logging.StepResult> {StepResultsName} => global::Baun.BaunBuild.StepResults;");
+            source.AppendLine();
+        }
+
         foreach (var use in type.Uses)
         {
             source.AppendLine($"    private {use.TypeKey} {ModuleFieldPrefix}{use.PropertyName} = null!;");
@@ -1402,6 +1415,7 @@ public sealed class StepGenerator : IIncrementalGenerator
         bool HasTempDirectory,
         bool HasIsLocalBuild,
         bool HasIsCIBuild,
+        bool HasStepResults,
         ImmutableArray<UseInfo> Uses,
         EntryInfo? Entry,
         ImmutableArray<LinkInfo> Links,

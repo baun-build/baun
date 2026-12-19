@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `DisableStepHeader`, `DisableSummary` and `DisableResultLine` on `LoggingConfiguration` leave out the step headings, the summary and the result line.
 - Async hook interfaces, such as `IOnStepSucceededAsync`, next to the sync ones.
 - A warning (`BAUN024`) for a class that implements both the sync and the async interface of a hook, which runs both.
+- `StepResults` on build classes and modules, and `BaunBuild.StepResults`, list the steps of the run that already ended, such as to report the failed steps in a step that always runs.
+- `StepResult.Exception` is the exception of a failed or canceled step.
 
 ### Changed
 
