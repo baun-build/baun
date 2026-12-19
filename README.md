@@ -1,6 +1,6 @@
 # ![baun](https://raw.githubusercontent.com/baun-build/baun/main/docs/src/assets/baun_logotype_cropped.png)
 
-[![NuGet](https://img.shields.io/nuget/v/Baun.svg)](https://www.nuget.org/packages/Baun) [![NuGet downloads](https://img.shields.io/nuget/dt/Baun.svg)](https://www.nuget.org/packages/Baun)
+[![NuGet](https://img.shields.io/nuget/v/Baun.svg)](https://www.nuget.org/packages/Baun) [![NuGet downloads](https://img.shields.io/nuget/dt/Baun.svg)](https://www.nuget.org/packages/Baun) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/qXPMur3Cy)
 
 **baun** is a build pipeline system that lets you write any kind of workflow, such as CI/CD, releases, or local automation, in plain C#.
 

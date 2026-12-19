@@ -32,7 +32,10 @@ export default defineConfig({
 				SocialIcons: './src/components/SocialIcons.astro',
 			},
 			description: 'A build pipeline system that lets you write any kind of workflow in plain C#.',
-			social: [{ icon: 'github', label: 'baun on GitHub', href: 'https://github.com/baun-build/baun' }],
+			social: [
+				{ icon: 'github', label: 'baun on GitHub', href: 'https://github.com/baun-build/baun' },
+				{ icon: 'discord', label: 'baun on Discord', href: 'https://discord.gg/qXPMur3Cy' },
+			],
 			editLink: {
 				baseUrl: 'https://github.com/baun-build/baun/edit/main/docs/',
 			},
