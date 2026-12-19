@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Baun.Logging;
 
 namespace Baun;
 
@@ -48,6 +49,22 @@ public static class BaunBuild
     /// property from the baun source generator that returns this value.
     /// </remarks>
     public static AbsolutePath TempDirectory => tempDirectory.Value.CreateDirectory();
+
+    /// <summary>
+    /// Returns the results of the current run, set by the build runner while the steps and the build hooks run.
+    /// </summary>
+    internal static readonly AsyncLocal<Func<IReadOnlyList<StepResult>>?> CurrentStepResults = new();
+
+    /// <summary>
+    /// Gets the results of the steps of the current run that already ended, in the order they ran, such as to report
+    /// the failed steps in a step that always runs. A group, which has no work of its own, is only listed when it
+    /// failed. Outside a run, the list is empty.
+    /// </summary>
+    /// <remarks>
+    /// Build classes and modules also get a <c>StepResults</c> property from the baun source generator that returns
+    /// this value.
+    /// </remarks>
+    public static IReadOnlyList<StepResult> StepResults => CurrentStepResults.Value?.Invoke() ?? [];
 
     /// <summary>
     /// Returns baun's temp directory for <paramref name="directory"/> without creating it. Works like

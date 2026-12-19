@@ -382,9 +382,10 @@ public class ConfigurationTests
         Assert.Equal(
         [
             new StepResult("First", StepStatus.Succeeded, summary.Steps[0].Duration),
-            new StepResult("Last", StepStatus.Failed, summary.Steps[1].Duration),
+            new StepResult("Last", StepStatus.Failed, summary.Steps[1].Duration, summary.Steps[1].Exception),
             new StepResult("Levels", StepStatus.Skipped, null)
         ], summary.Steps);
+        Assert.Equal("Boom", summary.Steps[1].Exception?.Message);
         Assert.EndsWith("3 steps\nFAILED\n", result.Output.ReplaceLineEndings("\n"));
         Assert.DoesNotContain("Build failed", result.Output);
     }

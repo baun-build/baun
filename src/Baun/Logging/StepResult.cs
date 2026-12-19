@@ -32,9 +32,10 @@ public enum StepStatus
 }
 
 /// <summary>
-/// The result of a step in a run, as listed by <see cref="BuildSummaryContext"/>.
+/// The result of a step in a run, as listed by <see cref="BuildSummaryContext"/> and <see cref="BaunBuild.StepResults"/>.
 /// </summary>
 /// <param name="Name">The name of the step.</param>
 /// <param name="Status">How the step ended.</param>
 /// <param name="Duration">How long the step ran, or <see langword="null"/> when it didn't run.</param>
-public sealed record StepResult(string Name, StepStatus Status, TimeSpan? Duration);
+/// <param name="Exception">The exception that failed or canceled the step, otherwise <see langword="null"/>.</param>
+public sealed record StepResult(string Name, StepStatus Status, TimeSpan? Duration, Exception? Exception = null);

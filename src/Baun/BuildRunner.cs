@@ -238,7 +238,29 @@ internal sealed class BuildRunner(
 
         var results = new List<StepResult>();
         var total = Stopwatch.StartNew();
+        BaunBuild.CurrentStepResults.Value = () => VisibleResults(results, plan);
 
+        try
+        {
+            return await RunPlanAsync(plan, skipped, results, total, cancellationToken);
+        }
+        finally
+        {
+            BaunBuild.CurrentStepResults.Value = null;
+        }
+    }
+
+    /// <summary>
+    /// Runs the build hooks and the steps of <paramref name="plan"/>, then writes the recap and the summary.
+    /// </summary>
+    /// <returns>The exit code of the build.</returns>
+    private async Task<int> RunPlanAsync(
+        List<ResolvedStep> plan,
+        HashSet<ResolvedStep> skipped,
+        List<StepResult> results,
+        Stopwatch total,
+        CancellationToken cancellationToken)
+    {
         bool succeeded = await TryRunHookAsync<IOnBuildInitialized, IOnBuildInitializedAsync>(
                              hook => hook.OnBuildInitialized(),
                              hook => hook.OnBuildInitializedAsync())
@@ -352,7 +374,7 @@ internal sealed class BuildRunner(
                 // A tool can also fail because Ctrl+C reached it, so any failure after a cancellation counts as one.
                 bool stepCanceled = cancellationToken.IsCancellationRequested;
                 canceled |= stepCanceled;
-                results.Add(new StepResult(step.Name, stepCanceled ? StepStatus.Canceled : StepStatus.Failed, stopwatch.Elapsed));
+                results.Add(new StepResult(step.Name, stepCanceled ? StepStatus.Canceled : StepStatus.Failed, stopwatch.Elapsed, failure));
                 LogFailure(step, failure, stepCanceled);
 
                 await TryRunHookAsync<IOnStepFailed, IOnStepFailedAsync>(
@@ -674,8 +696,17 @@ internal sealed class BuildRunner(
     }
 
     /// <summary>
-    /// Writes the summary and the result line of the run. Groups are only listed when they failed, because they have no
-    /// work of their own.
+    /// Returns a copy of <paramref name="results"/> without the groups of <paramref name="plan"/> that didn't fail,
+    /// because they have no work of their own.
+    /// </summary>
+    private static StepResult[] VisibleResults(List<StepResult> results, List<ResolvedStep> plan)
+    {
+        var groups = plan.Where(step => step.Builder.IsGroup).Select(step => step.Name).ToHashSet();
+        return [.. results.Where(result => result.Status is StepStatus.Failed || !groups.Contains(result.Name))];
+    }
+
+    /// <summary>
+    /// Writes the summary and the result line of the run. Groups are only listed when they failed.
     /// </summary>
     /// <remarks>
     /// When a configured summary or result line throws, the error is logged and the built-in one is written instead,
@@ -683,9 +714,8 @@ internal sealed class BuildRunner(
     /// </remarks>
     private void WriteSummary(List<StepResult> results, List<ResolvedStep> plan, bool succeeded, TimeSpan duration)
     {
-        var groups = plan.Where(step => step.Builder.IsGroup).Select(step => step.Name).ToHashSet();
         var context = new BuildSummaryContext(
-            [.. results.Where(result => result.Status is StepStatus.Failed || !groups.Contains(result.Name))],
+            VisibleResults(results, plan),
             succeeded,
             canceled,
             duration,

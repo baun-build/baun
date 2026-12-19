@@ -90,7 +90,7 @@ The public types of the [Baun](https://www.nuget.org/packages/Baun) package by n
 - [`LogLevel`](baun-logging/loglevel/): The level of a log message, from the most detailed to the most severe.
 - [`StepHeaderContext`](baun-logging/stepheadercontext/): The heading to write, passed to LoggingConfiguration.StepHeader.
 - [`StepHeaders`](baun-logging/stepheaders/): The built-in step headings, to pass to LoggingConfiguration.StepHeader.
-- [`StepResult`](baun-logging/stepresult/): The result of a step in a run, as listed by BuildSummaryContext.
+- [`StepResult`](baun-logging/stepresult/): The result of a step in a run, as listed by BuildSummaryContext and BaunBuild.StepResults.
 - [`StepStatus`](baun-logging/stepstatus/): How a step of a run ended.
 - [`Summaries`](baun-logging/summaries/): The built-in summary and result line, to pass to LoggingConfiguration.Summary and LoggingConfiguration.ResultLine.
 

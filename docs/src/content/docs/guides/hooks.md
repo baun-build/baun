@@ -34,7 +34,7 @@ partial class Build : IOnStepFailed, IOnBuildFailedAsync
 
 The async interface of each hook has the same name with `Async` at the end, such as `IOnStepFailedAsync` with `OnStepFailedAsync(step, exception)`. Implement only one of the two for each hook: a class that implements both runs both and gets the warning [BAUN024](../../reference/diagnostics/#baun024).
 
-The step argument is the name of the step, such as Compile. The step hooks don't run for a skipped step, such as one whose [condition](../../guides/control-flow/#conditions) is false, or for a [group](../../guides/concept/#grouping-steps) that succeeds. When a step that [proceeds after a failure](../../guides/control-flow/#failures) fails, `IOnBuildFailed` runs after the remaining steps.
+The step argument is the name of the step, such as Compile. To see how the other steps ended, such as in `IOnBuildFailed`, read [`StepResults`](../../guides/control-flow/#failures). The step hooks don't run for a skipped step, such as one whose [condition](../../guides/control-flow/#conditions) is false, or for a [group](../../guides/concept/#grouping-steps) that succeeds. When a step that [proceeds after a failure](../../guides/control-flow/#failures) fails, `IOnBuildFailed` runs after the remaining steps.
 
 `IOnBuildInitialized` and the build hooks after it only run for a build that starts its steps, not for `--help`, `--plan` or an error such as a missing parameter. See [How a Run Works](../../guides/concept/#how-a-run-works) for the order of a run.
 
