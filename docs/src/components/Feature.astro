@@ -1,0 +1,21 @@
+---
+interface Props {
+	title: string;
+	link: string;
+	file?: string;
+}
+
+const { title, link, file = 'Build.cs' } = Astro.props;
+---
+
+<div class="baun-feature" data-baun-feature>
+	<div class="baun-feature-text">
+		<h3>{title}</h3>
+		<slot />
+		<a href={link}>Learn more<span aria-hidden="true"> →</span></a>
+	</div>
+	<figure class="baun-code-card baun-feature-code">
+		<figcaption>{file}</figcaption>
+		<slot name="code" />
+	</figure>
+</div>

@@ -14,12 +14,12 @@ hero:
       <span class="p">{</span>
           <span class="t">Step</span> <span class="m">Compile</span> <span class="p">=&gt;</span> _ <span class="p">=&gt;</span> _
               <span class="p">.</span><span class="m">Executes</span><span class="p">(() =&gt;</span>
-                  <span class="t">DotNet</span><span class="p">.</span><span class="m">Build</span><span class="p">().</span><span class="m">Run</span><span class="p">());</span>
+                  <span class="t">DotNet</span><span class="p">.</span><span class="m">Build</span><span class="p">());</span>
 
           <span class="t">Step</span> <span class="m">Test</span> <span class="p">=&gt;</span> _ <span class="p">=&gt;</span> _
               <span class="p">.</span><span class="m">DependsOn</span><span class="p">(</span>Compile<span class="p">)</span>
               <span class="p">.</span><span class="m">Executes</span><span class="p">(() =&gt;</span>
-                  <span class="t">DotNet</span><span class="p">.</span><span class="m">Test</span><span class="p">().</span><span class="m">Run</span><span class="p">());</span>
+                  <span class="t">DotNet</span><span class="p">.</span><span class="m">Test</span><span class="p">());</span>
       <span class="p">}</span></code></pre>
       </figure>
   actions:
@@ -32,7 +32,10 @@ hero:
       variant: minimal
 ---
 
-import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+import { Aside, Icon, LinkButton } from '@astrojs/starlight/components';
+import Feature from '../../components/Feature.astro';
+import Features from '../../components/Features.astro';
 import GitHubStars from '../../components/GitHubStars.astro';
 
 <GitHubStars />
@@ -41,27 +44,208 @@ import GitHubStars from '../../components/GitHubStars.astro';
 	baun is in early development. APIs and features described here may change.
 </Aside>
 
-<CardGrid>
-	<Card title="Builds as Code" icon="pencil">
-		Define pipelines in strongly typed C# instead of YAML, PowerShell, or Bash.
-	</Card>
-	<Card title="Any Workflow" icon="rocket">
-		Use it for CI/CD, packaging, publishing, code generation, or any other repeatable task.
-	</Card>
-	<Card title="Project or Single File" icon="document">
-		Use a regular build project that grows with your repository, or keep a small build in one `Build.cs` file. Run either with `baun Test`.
-	</Card>
-	<Card title="Simple by Default" icon="star">
-		Getting started takes little ceremony, and complex scenarios are still possible.
-	</Card>
-	<Card title="Runs Anywhere" icon="laptop">
-		Run the same build locally and on any CI server, with the same results.
-	</Card>
-	<Card title="First-Class Tooling" icon="setting">
-		Debug your build like any other .NET application.
-	</Card>
-</CardGrid>
+<div class="baun-highlights">
+	<div>
+		<Icon name="rocket" />
+		<h3>Any Workflow</h3>
+		<p>CI/CD, packaging, releases or local automation, as a regular C# program instead of YAML or shell scripts.</p>
+	</div>
+	<div>
+		<Icon name="laptop" />
+		<h3>Runs Anywhere</h3>
+		<p>The same build runs locally and on any CI server. Bootstrap scripts run it without installing anything first.</p>
+	</div>
+	<div>
+		<Icon name="setting" />
+		<h3>Debug Like Any App</h3>
+		<p>Set breakpoints in your steps and debug the build in your IDE, with IntelliSense and refactoring.</p>
+	</div>
+	<div>
+		<Icon name="document" />
+		<h3>Project or Single File</h3>
+		<p>Use a build project that grows with your repository, or keep a small build in one <code>Build.cs</code>.</p>
+	</div>
+</div>
 
-## Inspiration
+<section class="baun-section">
+	<h2>Everything a Build Needs</h2>
+	<p>The parts of a build pipeline that usually need scripts or plugins are part of baun.</p>
+</section>
 
-baun is inspired by [NUKE](https://github.com/nuke-build/nuke) and its idea of writing builds as C# code. It keeps that idea while targeting modern .NET (10 and above).
+<Features>
+
+<Feature title="Typed Tool Commands" link="/guides/tools/">
+
+Tools come with typed settings: a method for each option a command accepts, so an option it doesn't take won't compile. Any other tool runs with `Tool.Run`, with its output in the log and secrets masked.
+
+<div slot="code">
+
+```csharp frame="none"
+DotNet.Pack(s => s
+    .Configuration(Configuration)
+    .Output(Artifacts)
+    .Version(Version)
+    .NoBuild());
+
+Tool.Run("gh", s => s
+    .WithArguments("release", "create", Tag));
+```
+
+</div>
+
+</Feature>
+
+<Feature title="Parameters From Anywhere" link="/guides/parameters/">
+
+Mark a field with `[Parameter]` to set it from the command line, an environment variable or a committed `parameters.json`. `baun --help` lists them all.
+
+<div slot="code">
+
+```csharp frame="none"
+[Parameter("NuGet API key")]
+string? NuGetApiKey;
+
+// baun Publish --nuget-api-key <key>
+// NUGET_API_KEY=<key> baun Publish
+```
+
+</div>
+
+</Feature>
+
+<Feature title="Control Flow" link="/guides/control-flow/">
+
+Run steps only under conditions, go on after a failure, or always run a step, such as one that uploads logs.
+
+<div slot="code">
+
+```csharp frame="none"
+Step Publish => _ => _
+    .DependsOn(Pack)
+    .OnlyWhen(() => IsCIBuild)
+    .Executes(() => { /* ... */ });
+
+Step UploadLogs => _ => _
+    .After(Test)
+    .AlwaysRuns()
+    .Executes(() => { /* ... */ });
+```
+
+</div>
+
+</Feature>
+
+<Feature title="Fails Early" link="/reference/diagnostics/">
+
+Steps are properties, so a typo is a compiler error and a rename is a refactoring. A missing required parameter fails the build before the first step, not halfway through.
+
+<div slot="code">
+
+```csharp frame="none"
+Step Publish => _ => _
+    .DependsOn(Pack)
+    .Requires(() => NuGetApiKey)
+    .Executes(() => { /* ... */ });
+```
+
+</div>
+
+</Feature>
+
+<Feature title="Paths and Files" link="/guides/paths/">
+
+Build paths with `/` from the root of the repository, and glob, copy, zip or read JSON without extra packages.
+
+<div slot="code">
+
+```csharp frame="none"
+AbsolutePath Artifacts => RootDirectory / "artifacts";
+
+Step Zip => _ => _
+    .Executes(() =>
+        (Artifacts / "app").ZipTo(Artifacts / "app.zip"));
+```
+
+</div>
+
+</Feature>
+
+<Feature title="CI and Releases" link="/guides/ci/">
+
+Read the GitHub Actions context, set outputs and step summaries, and create GitHub releases with notes from your changelog.
+
+<div slot="code">
+
+```csharp frame="none"
+Step Release => _ => _
+    .Executes(() => GitHubReleases.CreateOrUpdate(new()
+    {
+        Tag = $"v{Version}",
+        Notes = Changelog.Read().GetReleaseNotes(Version),
+    }));
+```
+
+</div>
+
+</Feature>
+
+<Feature title="Reusable Modules" link="/guides/modules/">
+
+Share steps and parameters between builds, for example from a NuGet package, and plug them in with an attribute.
+
+<div slot="code">
+
+```csharp frame="none"
+[Uses<DotNetSteps>]
+partial class Build
+{
+    Step Publish => _ => _
+        .DependsOn(DotNetSteps.Test)
+        .Executes(() => { /* ... */ });
+}
+```
+
+</div>
+
+</Feature>
+
+</Features>
+
+<section class="baun-section">
+	<h2>See the Plan</h2>
+	<p><code>{'baun --plan'}</code> opens the steps that would run as a graph in the browser, numbered in the order they run, without running them. Hover a step to see what runs with it.</p>
+	<a href="/reference/cli/#viewing-the-plan">Learn more<span aria-hidden="true"> →</span></a>
+</section>
+
+<div class="baun-showcase">
+
+![The plan of baun Pack: the steps that run are numbered in order, and the other steps are dimmed](../../assets/tutorial/plan.png)
+
+</div>
+
+<section class="baun-section">
+	<h2>Get Started</h2>
+	<p>Install the baun tool, create a build in your repository and run it. baun requires .NET 10 or later.</p>
+</section>
+
+<figure class="baun-code-card baun-start-code">
+<figcaption>Terminal</figcaption>
+
+```shell frame="none"
+dotnet tool install --global Baun.Cli
+baun init
+baun
+```
+
+</figure>
+
+<div class="baun-start-actions">
+	<LinkButton href="/getting-started/" icon="right-arrow">Get started</LinkButton>
+	<LinkButton href="/tutorial/setup/" variant="minimal">Follow the tutorial</LinkButton>
+</div>
+
+<div class="baun-footnote">
+
+baun is inspired by [NUKE](https://github.com/nuke-build/nuke) and its idea of writing builds as C# code, targeting modern .NET (10 and above). Coming from NUKE? See [Migrating from NUKE](/guides/migrating-from-nuke/).
+
+</div>
