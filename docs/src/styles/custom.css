@@ -156,6 +156,13 @@ html {
 	width: 100%;
 }
 
+/* On narrow screens, the code preview below the buttons gets some room */
+@media (max-width: 49.99rem) {
+	[data-has-hero] .hero > .hero-html {
+		margin-top: 1.5rem;
+	}
+}
+
 @media (min-width: 50rem) {
 	[data-has-hero] .hero:has(> .hero-html) {
 		grid-template-columns: 1fr 1fr;
