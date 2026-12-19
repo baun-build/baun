@@ -424,6 +424,11 @@ html {
 	background: transparent !important;
 }
 
+/* The feature code is an example, not something to copy */
+.baun-feature-code .expressive-code .copy {
+	display: none;
+}
+
 /* The picture of the plan */
 .baun-showcase img {
 	display: block;
