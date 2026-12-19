@@ -1,3 +1,5 @@
+using System.Net.Http.Json;
+
 [Entry(nameof(Test))]
 partial class Build
 {
@@ -13,6 +15,9 @@ partial class Build
 
     [Parameter("API key for pushing the packages to nuget.org", Name = "nuget-api-key")]
     readonly string? NuGetApiKey;
+
+    [Parameter("Discord webhook URL for announcing the release", Name = "discord-webhook-url")]
+    readonly string? DiscordWebhookUrl;
 
     Step ValidateChangelog => _ => _
         .Executes(() =>
@@ -127,6 +132,41 @@ partial class Build
             Log.Information("Released {Release}: {Url}", release.Name, release.Url);
 
             GitHubActions.AppendStepSummary($"## [{release.Name}]({release.Url})\n\n{notes}");
+        });
+
+    Step AnnounceRelease => _ => _
+        .Requires(() => DiscordWebhookUrl)
+        .Executes(async cancellationToken =>
+        {
+            const int maxDescriptionLength = 4096;
+
+            string version = GetVersionFromTag();
+            string notes = Changelog.Read().GetReleaseNotes(version);
+
+            if (notes.Length > maxDescriptionLength)
+            {
+                notes = notes[..(maxDescriptionLength - 1)] + "…";
+            }
+
+            var message = new
+            {
+                embeds = new[]
+                {
+                    new
+                    {
+                        title = $"baun {version}",
+                        url = $"https://github.com/baun-build/baun/releases/tag/v{version}",
+                        description = notes,
+                        color = 0x6b81ff
+                    }
+                }
+            };
+
+            using var client = new HttpClient();
+            using HttpResponseMessage response = await client.PostAsJsonAsync(DiscordWebhookUrl, message, cancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            Log.Information("Announced {Version} on Discord", version);
         });
 
     Step GenerateApiDocs => _ => _

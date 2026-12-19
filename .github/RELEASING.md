@@ -1,6 +1,6 @@
 # Releasing baun
 
-Pushing a version tag starts the [`Release`](workflows/release.yml) workflow. It runs the baun build in [`build/`](../build/Build.cs), which validates `CHANGELOG.md`, tests and packs `Baun` and `Baun.Cli` with the tag's version, pushes them to nuget.org with [trusted publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) and creates the GitHub release from the changelog entries, with the packages attached as assets.
+Pushing a version tag starts the [`Release`](workflows/release.yml) workflow. It runs the baun build in [`build/`](../build/Build.cs), which validates `CHANGELOG.md`, tests and packs `Baun` and `Baun.Cli` with the tag's version, pushes them to nuget.org with [trusted publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) and creates the GitHub release from the changelog entries, with the packages attached as assets. Then it announces the release with its changelog entries on Discord.
 
 ## One-Time Setup
 
@@ -9,6 +9,7 @@ Already in place. Check these if publishing fails or when setting up a fork.
 - **nuget.org trusted publishing policy:** owner `baun-build`, repository `baun`, workflow `release.yml`, environment `release`.
 - **Repository secret `NUGET_USER`:** the nuget.org profile name (not email) of the policy owner.
 - **Environment `release`:** a deployment **tag** rule for `v*` (branch rules don't match). Optionally add required reviewers.
+- **Repository secret `DISCORD_WEBHOOK_URL`:** the webhook URL of the Discord announcement channel (**Edit Channel → Integrations → Webhooks**).
 
 ## Release Steps
 
@@ -71,4 +72,5 @@ Don't run the `Docs` workflow on `main`, because it would deploy the unreleased 
 
 - **`build` job failed:** nothing was published. Fix on `main`, delete the tag (`git tag -d v1.2.3 && git push origin :refs/tags/v1.2.3`) and tag again.
 - **`publish` job failed:** check the one-time setup, then **Re-run failed jobs**. Pushes use `--skip-duplicate` and an existing GitHub release is updated, so re-running is safe.
+- **`announce` job failed:** the release is published. Check the `DISCORD_WEBHOOK_URL` secret, then re-run the job.
 - **Published version is broken:** unlist it on nuget.org and release a new version. Version numbers can't be reused.
