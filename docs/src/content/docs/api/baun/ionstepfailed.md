@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnStepFailed
 ```
 
-Runs code when a step fails. Implement it on the build class.
+Runs code when a step fails. Implement it on the build class, or [`IOnStepFailedAsync`](../../baun/ionstepfailedasync/) for async code.
 
 ## Methods
 
-### OnStepFailedAsync
+### OnStepFailed
 
 ```csharp
-Task OnStepFailedAsync(string step, Exception exception)
+void OnStepFailed(string step, Exception exception)
 ```
 
 Runs after the step that fails.

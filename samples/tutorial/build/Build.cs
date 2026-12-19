@@ -24,10 +24,9 @@ partial class Build : IConfigureBuild, IOnBuildFailed
         .Logging(logging => logging
             .MinimumLevel(LogLevel.Information));
 
-    public Task OnBuildFailedAsync()
+    public void OnBuildFailed()
     {
         Log.Information("Run the build again with --verbosity debug to see the output of every tool");
-        return Task.CompletedTask;
     }
 
     Step Clean => _ => _

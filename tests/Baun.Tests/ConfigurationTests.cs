@@ -483,10 +483,9 @@ internal sealed partial class ConfiguredBuild(Action<BaunConfiguration> configur
 
     public void Configure(BaunConfiguration config) => configure(config);
 
-    public Task OnStepStartedAsync(string step)
+    public void OnStepStarted(string step)
     {
         Calls.Add($"StepStarted {step} (interface)");
-        return Task.CompletedTask;
     }
 
     private void Execute(string step)

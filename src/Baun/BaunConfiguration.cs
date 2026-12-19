@@ -164,47 +164,47 @@ public sealed class BaunConfiguration
         };
     }
 
-    private sealed class BuildCreatedHook(Func<Task> run) : IOnBuildCreated
+    private sealed class BuildCreatedHook(Func<Task> run) : IOnBuildCreatedAsync
     {
         public Task OnBuildCreatedAsync() => run();
     }
 
-    private sealed class BuildInitializedHook(Func<Task> run) : IOnBuildInitialized
+    private sealed class BuildInitializedHook(Func<Task> run) : IOnBuildInitializedAsync
     {
         public Task OnBuildInitializedAsync() => run();
     }
 
-    private sealed class StepStartedHook(Func<string, Task> run) : IOnStepStarted
+    private sealed class StepStartedHook(Func<string, Task> run) : IOnStepStartedAsync
     {
         public Task OnStepStartedAsync(string step) => run(step);
     }
 
-    private sealed class StepSucceededHook(Func<string, Task> run) : IOnStepSucceeded
+    private sealed class StepSucceededHook(Func<string, Task> run) : IOnStepSucceededAsync
     {
         public Task OnStepSucceededAsync(string step) => run(step);
     }
 
-    private sealed class StepFailedHook(Func<string, Exception, Task> run) : IOnStepFailed
+    private sealed class StepFailedHook(Func<string, Exception, Task> run) : IOnStepFailedAsync
     {
         public Task OnStepFailedAsync(string step, Exception exception) => run(step, exception);
     }
 
-    private sealed class StepCompletedHook(Func<string, Task> run) : IOnStepCompleted
+    private sealed class StepCompletedHook(Func<string, Task> run) : IOnStepCompletedAsync
     {
         public Task OnStepCompletedAsync(string step) => run(step);
     }
 
-    private sealed class BuildSucceededHook(Func<Task> run) : IOnBuildSucceeded
+    private sealed class BuildSucceededHook(Func<Task> run) : IOnBuildSucceededAsync
     {
         public Task OnBuildSucceededAsync() => run();
     }
 
-    private sealed class BuildFailedHook(Func<Task> run) : IOnBuildFailed
+    private sealed class BuildFailedHook(Func<Task> run) : IOnBuildFailedAsync
     {
         public Task OnBuildFailedAsync() => run();
     }
 
-    private sealed class BuildCompletedHook(Func<Task> run) : IOnBuildCompleted
+    private sealed class BuildCompletedHook(Func<Task> run) : IOnBuildCompletedAsync
     {
         public Task OnBuildCompletedAsync() => run();
     }

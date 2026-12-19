@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnBuildCreated
 ```
 
-Runs code when a build is created. Implement it on the build class.
+Runs code when a build is created. Implement it on the build class, or [`IOnBuildCreatedAsync`](../../baun/ionbuildcreatedasync/) for async code.
 
 ## Methods
 
-### OnBuildCreatedAsync
+### OnBuildCreated
 
 ```csharp
-Task OnBuildCreatedAsync()
+void OnBuildCreated()
 ```
 
 Runs at the start of a run, before baun reads the arguments and sets the parameters.

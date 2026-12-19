@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnStepCompleted
 ```
 
-Runs code when a step completes. Implement it on the build class.
+Runs code when a step completes. Implement it on the build class, or [`IOnStepCompletedAsync`](../../baun/ionstepcompletedasync/) for async code.
 
 ## Methods
 
-### OnStepCompletedAsync
+### OnStepCompleted
 
 ```csharp
-Task OnStepCompletedAsync(string step)
+void OnStepCompleted(string step)
 ```
 
 Runs after each step, whether it succeeds or fails.

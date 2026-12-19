@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnBuildFailed
 ```
 
-Runs code when a build fails. Implement it on the build class.
+Runs code when a build fails. Implement it on the build class, or [`IOnBuildFailedAsync`](../../baun/ionbuildfailedasync/) for async code.
 
 ## Methods
 
-### OnBuildFailedAsync
+### OnBuildFailed
 
 ```csharp
-Task OnBuildFailedAsync()
+void OnBuildFailed()
 ```
 
 Runs after the last step when a step failed, or after [`IOnBuildInitialized`](../../baun/ionbuildinitialized/) throws, before the summary.

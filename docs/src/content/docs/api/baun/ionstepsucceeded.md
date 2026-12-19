@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnStepSucceeded
 ```
 
-Runs code when a step succeeds. Implement it on the build class.
+Runs code when a step succeeds. Implement it on the build class, or [`IOnStepSucceededAsync`](../../baun/ionstepsucceededasync/) for async code.
 
 ## Methods
 
-### OnStepSucceededAsync
+### OnStepSucceeded
 
 ```csharp
-Task OnStepSucceededAsync(string step)
+void OnStepSucceeded(string step)
 ```
 
 Runs after each step that succeeds.

@@ -212,7 +212,7 @@ public class AssertTests
 
         Assert.Equal(1, exitCode);
         Assert.Contains("Hook not ready", output);
-        Assert.Contains("Hook OnBuildCreatedAsync failed", output);
+        Assert.Contains("Hook OnBuildCreated failed", output);
         Assert.DoesNotContain("AssertionException", output);
     }
 
@@ -244,9 +244,8 @@ internal sealed partial class AssertHookBuild : IOnBuildCreated
     public Step Run => _ => _
         .Executes(() => { });
 
-    public Task OnBuildCreatedAsync()
+    public void OnBuildCreated()
     {
         Baun.Assert.Fail("Hook not ready");
-        return Task.CompletedTask;
     }
 }

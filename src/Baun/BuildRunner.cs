@@ -179,7 +179,7 @@ internal sealed class BuildRunner(
         BuildConfigurationException? verbosityError,
         CancellationToken cancellationToken)
     {
-        if (!await TryRunHookAsync<IOnBuildCreated>(hook => hook.OnBuildCreatedAsync()))
+        if (!await TryRunHookAsync<IOnBuildCreated, IOnBuildCreatedAsync>(hook => hook.OnBuildCreated(), hook => hook.OnBuildCreatedAsync()))
         {
             return 1;
         }
@@ -239,20 +239,26 @@ internal sealed class BuildRunner(
         var results = new List<StepResult>();
         var total = Stopwatch.StartNew();
 
-        bool succeeded = await TryRunHookAsync<IOnBuildInitialized>(hook => hook.OnBuildInitializedAsync())
+        bool succeeded = await TryRunHookAsync<IOnBuildInitialized, IOnBuildInitializedAsync>(
+                             hook => hook.OnBuildInitialized(),
+                             hook => hook.OnBuildInitializedAsync())
                          && await RunStepsAsync(plan, skipped, results, cancellationToken);
 
         if (succeeded)
         {
             // A failing success hook fails the build, but doesn't make it run the failure hook.
-            succeeded = await TryRunHookAsync<IOnBuildSucceeded>(hook => hook.OnBuildSucceededAsync());
+            succeeded = await TryRunHookAsync<IOnBuildSucceeded, IOnBuildSucceededAsync>(
+                hook => hook.OnBuildSucceeded(),
+                hook => hook.OnBuildSucceededAsync());
         }
         else
         {
-            await TryRunHookAsync<IOnBuildFailed>(hook => hook.OnBuildFailedAsync());
+            await TryRunHookAsync<IOnBuildFailed, IOnBuildFailedAsync>(hook => hook.OnBuildFailed(), hook => hook.OnBuildFailedAsync());
         }
 
-        succeeded &= await TryRunHookAsync<IOnBuildCompleted>(hook => hook.OnBuildCompletedAsync());
+        succeeded &= await TryRunHookAsync<IOnBuildCompleted, IOnBuildCompletedAsync>(
+            hook => hook.OnBuildCompleted(),
+            hook => hook.OnBuildCompletedAsync());
 
         results.AddRange(plan.Skip(results.Count).Select(step => new StepResult(step.Name, StepStatus.NotRun, null)));
         WriteRecap();
@@ -349,8 +355,12 @@ internal sealed class BuildRunner(
                 results.Add(new StepResult(step.Name, stepCanceled ? StepStatus.Canceled : StepStatus.Failed, stopwatch.Elapsed));
                 LogFailure(step, failure, stepCanceled);
 
-                await TryRunHookAsync<IOnStepFailed>(hook => hook.OnStepFailedAsync(step.Name, failure));
-                await TryRunHookAsync<IOnStepCompleted>(hook => hook.OnStepCompletedAsync(step.Name));
+                await TryRunHookAsync<IOnStepFailed, IOnStepFailedAsync>(
+                    hook => hook.OnStepFailed(step.Name, failure),
+                    hook => hook.OnStepFailedAsync(step.Name, failure));
+                await TryRunHookAsync<IOnStepCompleted, IOnStepCompletedAsync>(
+                    hook => hook.OnStepCompleted(step.Name),
+                    hook => hook.OnStepCompletedAsync(step.Name));
 
                 failed = true;
                 notRun.Add(step);
@@ -360,7 +370,9 @@ internal sealed class BuildRunner(
 
             results.Add(new StepResult(step.Name, StepStatus.Succeeded, stopwatch.Elapsed));
 
-            if (!await TryRunHookAsync<IOnStepCompleted>(hook => hook.OnStepCompletedAsync(step.Name)))
+            if (!await TryRunHookAsync<IOnStepCompleted, IOnStepCompletedAsync>(
+                    hook => hook.OnStepCompleted(step.Name),
+                    hook => hook.OnStepCompletedAsync(step.Name)))
             {
                 failed = true;
                 stopped = true;
@@ -424,14 +436,16 @@ internal sealed class BuildRunner(
                 () => WriteHeader(configuration.LoggingConfiguration.Header, new StepHeaderContext(step.Name, number, count, console)));
 
             // The start and success hooks belong to the step, so an exception in them fails it.
-            await RunHookAsync<IOnStepStarted>(hook => hook.OnStepStartedAsync(step.Name));
+            await RunHookAsync<IOnStepStarted, IOnStepStartedAsync>(hook => hook.OnStepStarted(step.Name), hook => hook.OnStepStartedAsync(step.Name));
 
             foreach (var action in step.Builder.Actions)
             {
                 await action(cancellationToken);
             }
 
-            await RunHookAsync<IOnStepSucceeded>(hook => hook.OnStepSucceededAsync(step.Name));
+            await RunHookAsync<IOnStepSucceeded, IOnStepSucceededAsync>(
+                hook => hook.OnStepSucceeded(step.Name),
+                hook => hook.OnStepSucceededAsync(step.Name));
             return null;
         }
         catch (Exception exception)
@@ -490,42 +504,73 @@ internal sealed class BuildRunner(
     }
 
     /// <summary>
-    /// Returns the hooks of type <typeparamref name="THook"/>: the build and its modules when they implement it, then the
-    /// configured ones.
+    /// Returns the hooks of type <typeparamref name="TSync"/> and <typeparamref name="TAsync"/> with the name of their
+    /// method: the build and its modules when they implement them, then the configured ones. An owner that implements
+    /// both runs the sync hook first.
     /// </summary>
-    private IEnumerable<THook> GetHooks<THook>()
-        where THook : class =>
-        [.. Modules.Owners.Select(owner => owner.Instance).OfType<THook>(), .. configuration.GetHooks<THook>()];
-
-    /// <summary>
-    /// Runs the hooks of type <typeparamref name="THook"/> in order. The first exception stops them and is rethrown.
-    /// </summary>
-    private async Task RunHookAsync<THook>(Func<THook, Task> run)
-        where THook : class
+    private IEnumerable<(string Name, Func<Task> Run)> GetHooks<TSync, TAsync>(Action<TSync> sync, Func<TAsync, Task> async)
+        where TSync : class
+        where TAsync : class
     {
-        foreach (THook hook in GetHooks<THook>())
+        // IOnBuildFailed runs the hook OnBuildFailed, IOnBuildFailedAsync runs OnBuildFailedAsync.
+        string syncName = typeof(TSync).Name[1..];
+        string asyncName = typeof(TAsync).Name[1..];
+
+        foreach (object owner in Modules.Owners.Select(owner => owner.Instance).Concat(configuration.GetHooks<object>()))
         {
-            await run(hook);
+            if (owner is TSync syncHook)
+            {
+                yield return (syncName, () =>
+                {
+                    sync(syncHook);
+                    return Task.CompletedTask;
+                });
+            }
+
+            if (owner is TAsync asyncHook)
+            {
+                yield return (asyncName, () => async(asyncHook));
+            }
         }
     }
 
     /// <summary>
-    /// Runs the hooks of type <typeparamref name="THook"/> in order until one throws, and logs its exception as an error.
+    /// Runs the hooks of type <typeparamref name="TSync"/> and <typeparamref name="TAsync"/> in order. The first exception
+    /// stops them and is rethrown.
+    /// </summary>
+    private async Task RunHookAsync<TSync, TAsync>(Action<TSync> sync, Func<TAsync, Task> async)
+        where TSync : class
+        where TAsync : class
+    {
+        foreach (var hook in GetHooks(sync, async))
+        {
+            await hook.Run();
+        }
+    }
+
+    /// <summary>
+    /// Runs the hooks of type <typeparamref name="TSync"/> and <typeparamref name="TAsync"/> in order until one throws,
+    /// and logs its exception as an error.
     /// </summary>
     /// <returns>Whether every hook succeeded.</returns>
-    private async Task<bool> TryRunHookAsync<THook>(Func<THook, Task> run)
-        where THook : class
+    private async Task<bool> TryRunHookAsync<TSync, TAsync>(Action<TSync> sync, Func<TAsync, Task> async)
+        where TSync : class
+        where TAsync : class
     {
+        string name = string.Empty;
+
         try
         {
-            await RunHookAsync(run);
+            foreach (var hook in GetHooks(sync, async))
+            {
+                name = hook.Name;
+                await hook.Run();
+            }
+
             return true;
         }
         catch (Exception exception)
         {
-            // IOnBuildFailed runs the hook OnBuildFailedAsync.
-            string name = typeof(THook).Name[1..] + "Async";
-
             if (exception is AssertionException)
             {
                 LogMessage(exception);

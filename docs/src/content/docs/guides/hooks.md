@@ -3,17 +3,14 @@ title: Hooks
 description: Run code at points of a build, such as when a step fails.
 ---
 
-To run code at points of a build, such as when a step fails, implement a hook interface on the build class. Each interface has one method, and a build implements only the ones it needs:
+To run code at points of a build, such as when a step fails, implement a hook interface on the build class. Each interface has one method, and a build implements only the ones it needs, in a sync or an async form:
 
 ```csharp
 [Entry(nameof(Test))]
-partial class Build : IOnStepFailed, IOnBuildFailed
+partial class Build : IOnStepFailed, IOnBuildFailedAsync
 {
-    public Task OnStepFailedAsync(string step, Exception exception)
-    {
+    public void OnStepFailed(string step, Exception exception) =>
         Log.Warning("{Step} failed: {Message}", step, exception.Message);
-        return Task.CompletedTask;
-    }
 
     public async Task OnBuildFailedAsync() => await NotifyTeamAsync("The build failed");
 
@@ -25,15 +22,17 @@ partial class Build : IOnStepFailed, IOnBuildFailed
 
 | Interface | Method | Runs |
 |---|---|---|
-| `IOnBuildCreated` | `OnBuildCreatedAsync()` | At the start of a run, before baun reads the arguments and sets the parameters |
-| `IOnBuildInitialized` | `OnBuildInitializedAsync()` | After the parameters are set and the requirements are checked, right before the first step |
-| `IOnStepStarted` | `OnStepStartedAsync(step)` | Before the work of each step |
-| `IOnStepSucceeded` | `OnStepSucceededAsync(step)` | After each step that succeeds |
-| `IOnStepFailed` | `OnStepFailedAsync(step, exception)` | After the step that fails, with its exception |
-| `IOnStepCompleted` | `OnStepCompletedAsync(step)` | After each step, whether it succeeds or fails |
-| `IOnBuildSucceeded` | `OnBuildSucceededAsync()` | After the last step when every step succeeded |
-| `IOnBuildFailed` | `OnBuildFailedAsync()` | After the last step when a step failed |
-| `IOnBuildCompleted` | `OnBuildCompletedAsync()` | After `IOnBuildSucceeded` or `IOnBuildFailed` |
+| `IOnBuildCreated` | `OnBuildCreated()` | At the start of a run, before baun reads the arguments and sets the parameters |
+| `IOnBuildInitialized` | `OnBuildInitialized()` | After the parameters are set and the requirements are checked, right before the first step |
+| `IOnStepStarted` | `OnStepStarted(step)` | Before the work of each step |
+| `IOnStepSucceeded` | `OnStepSucceeded(step)` | After each step that succeeds |
+| `IOnStepFailed` | `OnStepFailed(step, exception)` | After the step that fails, with its exception |
+| `IOnStepCompleted` | `OnStepCompleted(step)` | After each step, whether it succeeds or fails |
+| `IOnBuildSucceeded` | `OnBuildSucceeded()` | After the last step when every step succeeded |
+| `IOnBuildFailed` | `OnBuildFailed()` | After the last step when a step failed |
+| `IOnBuildCompleted` | `OnBuildCompleted()` | After `IOnBuildSucceeded` or `IOnBuildFailed` |
+
+The async interface of each hook has the same name with `Async` at the end, such as `IOnStepFailedAsync` with `OnStepFailedAsync(step, exception)`. Implement only one of the two for each hook: a class that implements both runs both and gets the warning [BAUN024](../../reference/diagnostics/#baun024).
 
 The step argument is the name of the step, such as Compile. The step hooks don't run for a skipped step, such as one whose [condition](../../guides/control-flow/#conditions) is false, or for a [group](../../guides/concept/#grouping-steps) that succeeds. When a step that [proceeds after a failure](../../guides/control-flow/#failures) fails, `IOnBuildFailed` runs after the remaining steps.
 

@@ -10,14 +10,14 @@ Namespace: `Baun`
 public interface IOnStepStarted
 ```
 
-Runs code when a step starts. Implement it on the build class.
+Runs code when a step starts. Implement it on the build class, or [`IOnStepStartedAsync`](../../baun/ionstepstartedasync/) for async code.
 
 ## Methods
 
-### OnStepStartedAsync
+### OnStepStarted
 
 ```csharp
-Task OnStepStartedAsync(string step)
+void OnStepStarted(string step)
 ```
 
 Runs before the work of each step.

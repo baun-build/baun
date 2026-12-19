@@ -424,10 +424,9 @@ internal sealed partial class ConditionBuild : IOnStepStarted
         .Requires(() => ApiKey)
         .Executes(() => Executed.Add(nameof(Deploy)));
 
-    public Task OnStepStartedAsync(string step)
+    public void OnStepStarted(string step)
     {
         Started.Add(step);
-        return Task.CompletedTask;
     }
 }
 
@@ -592,15 +591,13 @@ internal sealed partial class GroupBuild : IOnStepStarted, IOnStepCompleted
         .DependsOn(Compile)
         .OnlyWhen(() => throw new InvalidOperationException("Bad condition"));
 
-    public Task OnStepStartedAsync(string step)
+    public void OnStepStarted(string step)
     {
         Started.Add(step);
-        return Task.CompletedTask;
     }
 
-    public Task OnStepCompletedAsync(string step)
+    public void OnStepCompleted(string step)
     {
         Completed.Add(step);
-        return Task.CompletedTask;
     }
 }

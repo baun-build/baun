@@ -887,6 +887,91 @@ public partial class StepGeneratorTests
         Assert.Empty(diagnostics);
     }
 
+    [Fact]
+    public async Task Reports_hooks_implemented_in_both_forms()
+    {
+        var diagnostics = await AnalyzeHooksAsync("""
+            using System.Threading.Tasks;
+
+            partial class Build : IOnStepSucceeded, IOnStepSucceededAsync, IOnBuildFailed
+            {
+                Step Compile => _ => _;
+
+                public void OnStepSucceeded(string step) { }
+
+                public Task OnStepSucceededAsync(string step) => Task.CompletedTask;
+
+                public void OnBuildFailed() { }
+            }
+
+            [Module]
+            partial class Library : IOnBuildCreated, IOnBuildCreatedAsync
+            {
+                public void OnBuildCreated() { }
+
+                public Task OnBuildCreatedAsync() => Task.CompletedTask;
+            }
+
+            class Base : IOnStepStarted
+            {
+                public void OnStepStarted(string step) { }
+            }
+
+            class Derived : Base, IOnStepStartedAsync
+            {
+                public Task OnStepStartedAsync(string step) => Task.CompletedTask;
+            }
+
+            class DerivedAgain : Derived
+            {
+            }
+            """);
+
+        Assert.All(diagnostics, diagnostic => Assert.Equal("BAUN024", diagnostic.Id));
+        Assert.Equal(
+        [
+            "'Build' implements both IOnStepSucceeded and IOnStepSucceededAsync, so both run; implement only one of them",
+            "'Derived' implements both IOnStepStarted and IOnStepStartedAsync, so both run; implement only one of them",
+            "'Library' implements both IOnBuildCreated and IOnBuildCreatedAsync, so both run; implement only one of them"
+        ], diagnostics.Select(diagnostic => diagnostic.GetMessage()).Order());
+    }
+
+    [Fact]
+    public async Task Does_not_report_a_build_and_its_module_with_different_forms_of_a_hook()
+    {
+        var diagnostics = await AnalyzeHooksAsync("""
+            using System.Threading.Tasks;
+
+            [Module]
+            partial class Library : IOnStepSucceeded
+            {
+                public void OnStepSucceeded(string step) { }
+            }
+
+            [Uses<Library>]
+            partial class Build : IOnStepSucceededAsync
+            {
+                Step Compile => _ => _;
+
+                public Task OnStepSucceededAsync(string step) => Task.CompletedTask;
+            }
+            """);
+
+        Assert.Empty(diagnostics);
+    }
+
+    private static async Task<ImmutableArray<Diagnostic>> AnalyzeHooksAsync(string source)
+    {
+        var compilation = CreateCompilation(source, OutputKind.DynamicallyLinkedLibrary, NullableContextOptions.Enable);
+
+        CSharpGeneratorDriver.Create(new StepGenerator())
+            .RunGeneratorsAndUpdateCompilation(compilation, out var generated, out _, TestContext.Current.CancellationToken);
+
+        return await generated
+            .WithAnalyzers([new HookInterfaceAnalyzer()])
+            .GetAnalyzerDiagnosticsAsync(TestContext.Current.CancellationToken);
+    }
+
     /// <summary>
     /// Returns the analyzers of the .NET SDK that report <paramref name="id"/>, from the Microsoft.CodeAnalysis.NetAnalyzers
     /// package the test project copies to its output.
