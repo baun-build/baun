@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-19
+
 ### Added
 
 - A tutorial in the docs that walks through every feature of baun with a sample build, diagrams and terminal screenshots.
+
+### Changed
+
+- The repository moved to [baun-build/baun](https://github.com/baun-build/baun). The package links point to the new repository and to [baun.dev](https://baun.dev).
 
 ## [0.15.0] - 2026-12-12
 
@@ -332,7 +338,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Single-file (`Build.cs`) and project (`build/Build.csproj`) builds, with Spectre.Console output.
 - `baun` tool (`Baun.Cli`) that runs builds and creates or updates them with `baun init`, including bootstrap scripts that install the .NET SDK locally when it's missing.
 
-[Unreleased]: https://github.com/baun-build/baun/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/baun-build/baun/compare/v0.15.1...HEAD
+[0.15.1]: https://github.com/baun-build/baun/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/baun-build/baun/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/baun-build/baun/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/baun-build/baun/compare/v0.12.2...v0.13.0
