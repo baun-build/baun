@@ -49,7 +49,7 @@ const screenshots = [
 		name: 'custom-output',
 		command: 'baun Restore',
 		args: ['Restore'],
-		logging: '.OutputTemplate("[{Level:u3}] {Message}")\n            .Summary(_ => { })\n            .ResultLine(result => result.Out.WriteLine(result.Succeeded ? "OK" : "FAILED"))',
+		logging: '.OutputTemplate("[{Level:u3}] {Message}")\n            .DisableSummary()\n            .ResultLine(result => result.Out.WriteLine(result.Succeeded ? "OK" : "FAILED"))',
 	},
 	{ name: 'verbosity', command: 'baun SetVersion --verbosity warning', args: ['SetVersion', '--verbosity', 'warning'] },
 ];

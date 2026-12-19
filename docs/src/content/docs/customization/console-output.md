@@ -13,10 +13,10 @@ public void Configure(BaunConfiguration config) => config
         .ResultLine(result => result.Out.WriteLine(result.Succeeded ? "OK" : "FAILED")));
 ```
 
-Each takes a method that writes the output itself: with Spectre.Console through `Console`, or with any other library through `Out`. To leave an output out, pass a method that writes nothing:
+Each takes a method that writes the output itself: with Spectre.Console through `Console`, or with any other library through `Out`. To leave an output out, use `DisableStepHeader`, `DisableSummary` or `DisableResultLine`:
 
 ```csharp
-logging.StepHeader(_ => { }).Summary(_ => { });
+logging.DisableStepHeader().DisableSummary();
 ```
 
 ## Step Headers

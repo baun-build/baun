@@ -118,13 +118,23 @@ public sealed class LoggingConfiguration
     }
 
     /// <summary>
+    /// Leaves out the heading of each step, and of the warnings and errors before the summary.
+    /// </summary>
+    /// <returns>This configuration, to chain further calls.</returns>
+    public LoggingConfiguration DisableStepHeader()
+    {
+        Header = static _ => { };
+        return this;
+    }
+
+    /// <summary>
     /// Sets how the summary of the steps at the end of a run is written. Defaults to <see cref="Summaries.Table"/>.
     /// </summary>
     /// <remarks>
     /// If it throws, the error is logged and <see cref="Summaries.Table"/> is written instead. The result of the build
     /// doesn't change.
     /// </remarks>
-    /// <param name="summary">Writes the summary, or does nothing to leave it out.</param>
+    /// <param name="summary">Writes the summary.</param>
     /// <returns>This configuration, to chain further calls.</returns>
     public LoggingConfiguration Summary(Action<BuildSummaryContext> summary)
     {
@@ -135,19 +145,39 @@ public sealed class LoggingConfiguration
     }
 
     /// <summary>
+    /// Leaves out the summary of the steps at the end of a run.
+    /// </summary>
+    /// <returns>This configuration, to chain further calls.</returns>
+    public LoggingConfiguration DisableSummary()
+    {
+        SummaryWriter = static _ => { };
+        return this;
+    }
+
+    /// <summary>
     /// Sets how the last line of a run, after the summary, is written. Defaults to <see cref="Summaries.ResultLine"/>.
     /// </summary>
     /// <remarks>
     /// If it throws, the error is logged and <see cref="Summaries.ResultLine"/> is written instead. The result of the
     /// build doesn't change.
     /// </remarks>
-    /// <param name="resultLine">Writes the result line, or does nothing to leave it out.</param>
+    /// <param name="resultLine">Writes the result line.</param>
     /// <returns>This configuration, to chain further calls.</returns>
     public LoggingConfiguration ResultLine(Action<BuildSummaryContext> resultLine)
     {
         ArgumentNullException.ThrowIfNull(resultLine);
 
         ResultLineWriter = resultLine;
+        return this;
+    }
+
+    /// <summary>
+    /// Leaves out the last line of a run, after the summary.
+    /// </summary>
+    /// <returns>This configuration, to chain further calls.</returns>
+    public LoggingConfiguration DisableResultLine()
+    {
+        ResultLineWriter = static _ => { };
         return this;
     }
 

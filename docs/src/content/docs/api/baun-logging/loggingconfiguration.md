@@ -22,6 +22,36 @@ public LoggingConfiguration()
 
 ## Methods
 
+### DisableResultLine
+
+```csharp
+public LoggingConfiguration DisableResultLine()
+```
+
+Leaves out the last line of a run, after the summary.
+
+Returns: This configuration, to chain further calls.
+
+### DisableStepHeader
+
+```csharp
+public LoggingConfiguration DisableStepHeader()
+```
+
+Leaves out the heading of each step, and of the warnings and errors before the summary.
+
+Returns: This configuration, to chain further calls.
+
+### DisableSummary
+
+```csharp
+public LoggingConfiguration DisableSummary()
+```
+
+Leaves out the summary of the steps at the end of a run.
+
+Returns: This configuration, to chain further calls.
+
 ### MinimumLevel
 
 ```csharp
@@ -68,7 +98,7 @@ If it throws, the error is logged and [`Summaries.ResultLine`](../../baun-loggin
 
 Parameters:
 
-- `resultLine`: Writes the result line, or does nothing to leave it out.
+- `resultLine`: Writes the result line.
 
 Returns: This configuration, to chain further calls.
 
@@ -116,7 +146,7 @@ If it throws, the error is logged and [`Summaries.Table`](../../baun-logging/sum
 
 Parameters:
 
-- `summary`: Writes the summary, or does nothing to leave it out.
+- `summary`: Writes the summary.
 
 Returns: This configuration, to chain further calls.
 
