@@ -385,21 +385,23 @@ html {
 		grid-row: 1 / -1;
 		align-self: start;
 		margin: 0;
-		opacity: 0;
 		visibility: hidden;
-		/* The code of the feature that is no longer active fades out faster than the new one fades in */
-		transition:
-			opacity 0.12s ease,
-			visibility 0.12s;
 	}
 
+	/* The card switches at once, so it doesn't flash, and only the new code fades in */
 	.baun-feature.active .baun-feature-code,
 	.baun-features:not([data-ready]) .baun-feature:first-child .baun-feature-code {
-		opacity: 1;
 		visibility: visible;
-		transition:
-			opacity 0.3s ease,
-			visibility 0.3s;
+	}
+
+	.baun-features[data-ready] .baun-feature.active .baun-feature-code .expressive-code {
+		animation: baun-fade-in 0.12s ease;
+	}
+}
+
+@keyframes baun-fade-in {
+	from {
+		opacity: 0;
 	}
 }
 
@@ -407,9 +409,12 @@ html {
 	.baun-feature-text,
 	.baun-feature-text::before,
 	.sl-markdown-content .baun-feature-text h3,
-	.baun-feature-code.baun-code-card,
-	.baun-feature.active .baun-feature-code {
+	.baun-feature-code.baun-code-card {
 		transition: none;
+	}
+
+	.baun-features[data-ready] .baun-feature.active .baun-feature-code .expressive-code {
+		animation: none;
 	}
 }
 
